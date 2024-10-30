@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://rfarh0rm4ofn"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Environment" type="Node" parent="."]
+
+[node name="Map" type="Node" parent="Environment"]
+editor_description = "Objects that are ruled by the custom gravity system
+"
+
+[node name="Objects" type="Node" parent="Environment"]
+editor_description = "power ups"
+
+[node name="Players" type="Node2D" parent="."]
+
+[node name="GUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
