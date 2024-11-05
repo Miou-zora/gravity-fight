@@ -3,9 +3,12 @@
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qxfi6"]
 
+[ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_4byo2"]
 
 [node name="Game" type="Node2D"]
+script = ExtResource("1_2j47t")
 
 [node name="Environment" type="Node" parent="."]
 

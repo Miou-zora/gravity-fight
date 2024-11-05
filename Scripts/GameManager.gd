@@ -1,11 +1,20 @@
 extends Node
 
+# Game Settings
+var game_settings : GameSettings
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+# Game State
+var curr_stage_nbr := 0
+var players : Array[Player]
 
+"""
+Takes a `GameSettings` class instance and load the game accordingly
+"""
+func load_game(game_settings : GameSettings):
+	self.game_settings = game_settings
+	return
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+# Events
+
+func on_stage_end():
+	return
