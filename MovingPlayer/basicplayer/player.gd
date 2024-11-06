@@ -33,13 +33,11 @@ func _process(delta):
 		$AnimatedSprite2D.flip_h = velocity.x < 0
 	elif velocity.y != 0:
 		$AnimatedSprite2D.animation = "up"
-		#$AnimatedSprite2D.flip_v = velocity.y < 0
 	
 func start(pos):
 	position = pos
 	show()
 	$CollisionShape2D.disabled = false
-	
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("trees"):
@@ -47,6 +45,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	print("enemy")
+	#je garde ça pour pouvoir faire mourir mon perso si j'ai besoin
 	#hide()
 	#hit.emit()
 	#$CollisionShape2D.set_deferred("disabled", true)

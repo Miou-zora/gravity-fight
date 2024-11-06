@@ -16,7 +16,6 @@ func _process(delta):
 		$AnimatedSprite2D.play("apples")
 		if player_in_area:
 			if Input.is_action_just_pressed("e"):
-				#print("jappuie e")
 				state = "no apples"
 				drop_apple()
 
@@ -28,13 +27,10 @@ func _on_growth_timer_timeout() -> void:
 func _on_pickable_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Player"):
 		player_in_area = true
-		#print("p dans zone")
-
 
 func _on_pickable_area_area_exited(area: Area2D) -> void:
 	if area.is_in_group("Player"):
 		player_in_area = false
-		#print("p pas zone")
 		
 func drop_apple():
 	var apple_instance = apple.instantiate()
@@ -43,10 +39,4 @@ func drop_apple():
 	
 	await get_tree().create_timer(3).timeout
 	$growth_timer.start()
-	
-	
-	
-	
-	
-	
 	
