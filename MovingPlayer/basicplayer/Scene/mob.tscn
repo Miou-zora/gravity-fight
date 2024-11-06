@@ -52,7 +52,6 @@ height = 15.6
 collision_mask = 0
 gravity_scale = 0.0
 script = ExtResource("1_4ve8r")
-metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -66,4 +65,5 @@ shape = SubResource("CapsuleShape2D_l4r52")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
