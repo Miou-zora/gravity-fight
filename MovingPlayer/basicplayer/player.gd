@@ -3,6 +3,7 @@ signal hit
 
 @export var speed = 400
 var screen_size
+var inventory = []
 
 func _ready():
 	screen_size = get_viewport_rect().size
@@ -41,10 +42,25 @@ func start(pos):
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("trees"):
-		print("cest un arbre")
+		print("Suppression de :", area.name, " - Parent :", area.get_parent())
+		area.set_deferred("collision_layer", 0)
+		area.set_deferred("collision_mask", 0)
+		add_to_inventory(area)
+		area.queue_free()
+		
+func add_to_inventory(item: Area2D):
+	# Store item name and icon path in a dictionary for each item
+	var item_data = {
+		"name": item.name,
+		"icon": preload("res://art/inventory-slot.png")  # Replace with actual icon path
+	}
+	inventory.append(item_data)
+	print("Inventaire actuel: ", inventory)
+	#update_inventory_display()
 
-func _on_body_entered(body: Node2D) -> void:
-	print("enemy")
+
+#func _on_body_entered(body: Node2D) -> void:
+	#print("enemy")
 	#je garde ça pour pouvoir faire mourir mon perso si j'ai besoin
 	#hide()
 	#hit.emit()

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyl3kuly8mj6b"]
+
+[ext_resource type="Script" path="res://canvas_layer.gd" id="1_yeo4j"]
+
+[node name="inventory" type="CanvasLayer"]
+script = ExtResource("1_yeo4j")
+
+[node name="GridContainer" type="GridContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 17.0
+offset_bottom = 17.0

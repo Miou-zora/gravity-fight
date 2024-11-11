@@ -1,9 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://wwhbos7t6jkk"]
+[gd_scene load_steps=5 format=3 uid="uid://wwhbos7t6jkk"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_hfhsq"]
 [ext_resource type="PackedScene" uid="uid://bsgdnwubo1xol" path="res://Scene/mob.tscn" id="2_awt43"]
 [ext_resource type="PackedScene" uid="uid://bwgk8dbilb7q" path="res://Scene/player.tscn" id="2_vxami"]
-[ext_resource type="PackedScene" uid="uid://bbgiwt14rfj3d" path="res://apple_tree.tscn" id="4_mq0j4"]
 
 [sub_resource type="Curve2D" id="Curve2D_nrntj"]
 _data = {
@@ -15,9 +14,6 @@ point_count = 5
 script = ExtResource("1_hfhsq")
 mob_scene = ExtResource("2_awt43")
 
-[node name="MobTimer" type="Timer" parent="."]
-wait_time = 8.0
-
 [node name="ScoreTimer" type="Timer" parent="."]
 
 [node name="StartTimer" type="Timer" parent="."]
@@ -28,21 +24,28 @@ one_shot = true
 position = Vector2(240, 450)
 
 [node name="MobPath" type="Path2D" parent="."]
+visible = false
+position = Vector2(0, -1)
 curve = SubResource("Curve2D_nrntj")
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
 
-[node name="apple_tree2" parent="." instance=ExtResource("4_mq0j4")]
-position = Vector2(301, 110)
-scale = Vector2(3, 3)
-
-[node name="apple_tree" parent="." instance=ExtResource("4_mq0j4")]
-position = Vector2(376, 515)
-scale = Vector2(3, 3)
-
 [node name="Player" parent="." instance=ExtResource("2_vxami")]
 position = Vector2(193, 310)
 
-[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 133.0
+offset_bottom = 121.0
+
+[node name="TextureRect" type="TextureRect" parent="Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.074
+anchor_bottom = 0.089
+offset_right = 30.158
+offset_bottom = 29.231
+
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
