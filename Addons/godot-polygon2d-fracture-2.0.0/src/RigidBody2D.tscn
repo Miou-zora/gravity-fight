@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=2]
 
-[ext_resource path="res://demo/src/RigidBody2D.gd" type="Script" id=1]
+[ext_resource type="Script" path="res://Addons/godot-polygon2d-fracture-2.0.0/src/RigidBody2D.gd" id="1"]
 
 [sub_resource type="PhysicsMaterial" id=1]
 friction = 0.0

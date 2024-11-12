@@ -53,7 +53,7 @@ var _fracture_balls_count : int = 0
 
 
 
-@onready var rigidbody_template = preload("res://demo/src/RigidBody2D.tscn")
+@onready var rigidbody_template = preload("res://Addons/godot-polygon2d-fracture-2.0.0/src/RigidBody2D.tscn")
 @onready var polyFracture := PolygonFracture.new()
 
 @onready var _pool_fracture_shards := $Pool_FractureShards
