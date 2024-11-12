@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://qo64cp2a1wkm"]
+
+[node name="GameEndScene" type="Node2D"]

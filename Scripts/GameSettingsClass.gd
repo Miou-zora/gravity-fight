@@ -13,8 +13,8 @@ enum GameEndCondition {
 
 # Default game settings
 
-# Maximum number of stages in the game (-1 means infinite stages)
-var max_stages: int = -1
+# Stage number limit for ending the game (used if game_end_condition is FIXED_STAGES)
+var stages_limit: int = -1
 
 # Game end condition (e.g., based on score or fixed number of stages)
 var game_end_condition: GameEndCondition = GameEndCondition.SCORE_BASED
