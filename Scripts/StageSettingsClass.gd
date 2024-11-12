@@ -30,7 +30,7 @@ enum StageEndCondition {
 var game_mode: GameMode = GameMode.FREE_FOR_ALL
 
 # Life mode (One life, X lives per player, X lives per team, or infinite lives)
-var life_mode: LifeMode = LifeMode.INFINITE_LIVES
+var life_mode: LifeMode = LifeMode.ONE_LIFE
 
 # Number of lives per player (used if life_mode is MULTIPLE_LIVES)
 var lives_per_player: int = 1

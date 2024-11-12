@@ -1,9 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://rfarh0rm4ofn"]
-
-[ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
-[ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qxfi6"]
+[gd_scene load_steps=6 format=3 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
+[ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qxfi6"]
+[ext_resource type="Script" path="res://Scripts/GameMenu.gd" id="4_kwe6l"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4byo2"]
 
@@ -64,3 +64,46 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("4_kwe6l")
+
+[node name="GoToMainMenu" type="Button" parent="GUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 28.65
+anchor_bottom = 16.051
+offset_left = 982.0
+offset_top = 40.0
+offset_right = -23.0
+offset_bottom = -571.04
+grow_horizontal = 0
+text = "Go to Main Menu"
+
+[node name="KillPlayer1" type="Button" parent="GUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 28.65
+anchor_bottom = 16.051
+offset_left = 982.0
+offset_top = 101.0
+offset_right = -23.0
+offset_bottom = -510.04
+grow_horizontal = 0
+tooltip_text = "Player 0 kill player 1"
+text = "Kill Player 1"
+
+[node name="EndStage" type="Button" parent="GUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 28.65
+anchor_bottom = 16.051
+offset_left = 982.0
+offset_top = 164.0
+offset_right = -23.0
+offset_bottom = -447.04
+grow_horizontal = 0
+tooltip_text = "Player 0 kill player 1"
+text = "End stage"
+
+[connection signal="pressed" from="GUI/GoToMainMenu" to="GUI" method="_on_go_to_main_menu_pressed"]
+[connection signal="pressed" from="GUI/KillPlayer1" to="." method="_on_player_kill" binds= [0, 1]]
+[connection signal="pressed" from="GUI/EndStage" to="." method="end_stage" binds= [0]]
