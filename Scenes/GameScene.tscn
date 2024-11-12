@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=4 format=3 uid="uid://rfarh0rm4ofn"]
 
-[ext_resource type="Script" path="res://Scripts/GravitySystem.gd" id="1_tnm4e"]
+[ext_resource type="Script" path="res://Scripts/test.gd" id="1_wwocr"]
+[ext_resource type="Script" path="res://Scripts/Player.gd" id="2_qxfi6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4byo2"]
 
@@ -16,8 +17,7 @@ editor_description = "Objects that are ruled by the custom gravity system
 position = Vector2(600, 300)
 mass = 81.28
 gravity_scale = 0.0
-script = ExtResource("1_tnm4e")
-isStatic = true
+script = ExtResource("1_wwocr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Map/Center"]
 scale = Vector2(3.7, 3.7)
@@ -27,7 +27,7 @@ shape = SubResource("CircleShape2D_4byo2")
 position = Vector2(822, 300)
 gravity_scale = 0.0
 linear_velocity = Vector2(0, 20)
-script = ExtResource("1_tnm4e")
+script = ExtResource("1_wwocr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Map/RigidBody2D2"]
 shape = SubResource("CircleShape2D_4byo2")
@@ -36,7 +36,7 @@ shape = SubResource("CircleShape2D_4byo2")
 position = Vector2(346, 501)
 gravity_scale = 0.0
 linear_velocity = Vector2(-20, 0)
-script = ExtResource("1_tnm4e")
+script = ExtResource("1_wwocr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Map/RigidBody2D3"]
 shape = SubResource("CircleShape2D_4byo2")
@@ -45,6 +45,14 @@ shape = SubResource("CircleShape2D_4byo2")
 editor_description = "power ups"
 
 [node name="Players" type="Node2D" parent="."]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="Players"]
+position = Vector2(42, 34)
+script = ExtResource("2_qxfi6")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Players/CharacterBody2D"]
+position = Vector2(0, -14)
+polygon = PackedVector2Array(0, 0, -10, 25, 10, 25)
 
 [node name="GUI" type="Control" parent="."]
 layout_mode = 3
