@@ -15,6 +15,9 @@ func _ready():
 	self.players = GameManager.players
 	self.players_standing_nbr = len(self.players)
 	load_stage()
+	if stage_settings.stage_end_condition == StageSettings.StageEndCondition.TIME_LIMIT:
+		stage_timer.start(stage_settings.time_limit)
+		stage_timer.connect("timeout", end_stage_by_kills)
 
 func load_stage():
 	# TODO Generate Players
@@ -23,6 +26,16 @@ func load_stage():
 func spawn_player(player_id: int):
 	# TODO
 	return
+
+func end_stage_by_kills():
+	var max_kills = 0
+	var max_kills_id = 0
+
+	for player in players:
+		if player.stage_enemies_killed_nbr > max_kills:
+			max_kills = player.stage_enemies_killed_nbr
+			max_kills_id = player.playerId
+	end_stage(max_kills_id)
 
 func end_stage(winned_id: int):
 	for player in players:
@@ -64,8 +77,6 @@ func _on_player_kill(killer_id: int, killed_id: int):
 				StageSettings.StageEndCondition.KILL_LIMIT:
 					if enemies_killed_nbr >= stage_settings.kill_limit:
 						end_stage(killer_id)
-				StageSettings.StageEndCondition.TIME_LIMIT:
-					pass
 		StageSettings.GameMode.TEAMS:
 			# TODO
 			return
