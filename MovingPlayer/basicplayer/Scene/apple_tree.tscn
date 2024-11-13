@@ -33,7 +33,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_fqluh"]
 radius = 26.0192
 
-[node name="apple_tree" type="Node2D" groups=["trees"]]
+[node name="tree" type="Node2D" groups=["trees"]]
 script = ExtResource("1_i7eun")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -45,12 +45,7 @@ animation = &"no apples"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["trees"]]
 shape = SubResource("CircleShape2D_fqluh")
 
-[node name="growth_timer" type="Timer" parent="."]
-wait_time = 3.0
-one_shot = true
-
 [node name="Marker2D" type="Marker2D" parent="."]
 
 [connection signal="area_entered" from="Pickable_area" to="." method="_on_pickable_area_area_entered"]
 [connection signal="area_exited" from="Pickable_area" to="." method="_on_pickable_area_area_exited"]
-[connection signal="timeout" from="growth_timer" to="." method="_on_growth_timer_timeout"]

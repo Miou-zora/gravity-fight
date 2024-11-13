@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://drym11rdity0k"]
+
+[ext_resource type="Script" path="res://item2.gd" id="1_m6ifx"]
+[ext_resource type="Texture2D" uid="uid://b7wru6n1ygmlq" path="res://art/enemySwimming_1.png" id="2_tsj3k"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fqluh"]
+radius = 26.0192
+
+[node name="item2" type="Node2D" groups=["item2"]]
+script = ExtResource("1_m6ifx")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tsj3k")
+
+[node name="Pickable_area" type="Area2D" parent="." groups=["item2"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["item2"]]
+shape = SubResource("CircleShape2D_fqluh")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[connection signal="area_entered" from="Pickable_area" to="." method="_on_pickable_area_area_entered"]
+[connection signal="area_exited" from="Pickable_area" to="." method="_on_pickable_area_area_exited"]
