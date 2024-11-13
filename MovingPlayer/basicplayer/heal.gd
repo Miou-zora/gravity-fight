@@ -3,14 +3,14 @@ extends Node2D
 var player_in_area = false
 
 func _ready() -> void:
-	add_to_group("item2")
+	add_to_group("heal")
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Player"):
 		$CollisionShape2D.disabled = true
 		call_deferred("queue_free")
 		print("---get arbre--")
-		get_tree().get_nodes_in_group("item2")
+		get_tree().get_nodes_in_group("heal")
 
 func _on_pickable_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Player"):

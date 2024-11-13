@@ -41,31 +41,30 @@ func start(pos):
 	$CollisionShape2D.disabled = false
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("trees"):
+	if area.is_in_group("dash"):
 		print("Suppression de :", area.name, " - Parent :", area.get_parent())
 		area.set_deferred("collision_layer", 0)
 		area.set_deferred("collision_mask", 0)
-		add_to_inventory(area, "tree")
+		add_to_inventory(area, "dash")
 		area.queue_free()
-	elif area.is_in_group("item2"):
+	elif area.is_in_group("heal"):
 		print("Suppression de :", area.name, " - Parent :", area.get_parent())
 		area.set_deferred("collision_layer", 0)
 		area.set_deferred("collision_mask", 0)
-		add_to_inventory(area, "item2")
+		add_to_inventory(area, "heal")
 		area.queue_free()
 		
 func add_to_inventory(item: Area2D, type: StringName):
-	if type == "tree":
+	if type == "dash":
 		var item_data = {
 			"name": item.name,
-			"icon": preload("res://art/enemyFlyingAlt_1.png")  # Replace with actual icon path
+			"icon": preload("res://art/dash.png")  # Replace with actual icon path
 		}
 		inventory.append(item_data)
-	elif type == "item2":
-		print("arbre")
+	elif type == "heal":
 		var item_data = {
 			"name": item.name,
-			"icon": preload("res://art/enemySwimming_1.png")  # Replace with actual icon path
+			"icon": preload("res://art/heal.png")  # Replace with actual icon path
 		}
 		inventory.append(item_data)
 	print("Inventaire actuel: ", inventory)
@@ -88,6 +87,7 @@ func update_inventory_display():
 			item_icon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			item_icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
 			if inventory[i].has("icon") and inventory[i]["icon"] is Texture2D:
+				
 				item_icon.texture = inventory[i]["icon"]
 				item_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED 
 				

@@ -1,20 +1,21 @@
 [gd_scene load_steps=4 format=3 uid="uid://drym11rdity0k"]
 
-[ext_resource type="Script" path="res://item2.gd" id="1_m6ifx"]
-[ext_resource type="Texture2D" uid="uid://b7wru6n1ygmlq" path="res://art/enemySwimming_1.png" id="2_tsj3k"]
+[ext_resource type="Script" path="res://heal.gd" id="1_m6ifx"]
+[ext_resource type="Texture2D" uid="uid://bpalr14dmkjum" path="res://art/healing.png" id="2_v3ycd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fqluh"]
 radius = 26.0192
 
-[node name="item2" type="Node2D" groups=["item2"]]
+[node name="heal" type="Node2D" groups=["heal"]]
 script = ExtResource("1_m6ifx")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("2_tsj3k")
+scale = Vector2(0.111111, 0.101064)
+texture = ExtResource("2_v3ycd")
 
-[node name="Pickable_area" type="Area2D" parent="." groups=["item2"]]
+[node name="Pickable_area" type="Area2D" parent="." groups=["heal"]]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["item2"]]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["heal"]]
 shape = SubResource("CircleShape2D_fqluh")
 
 [node name="Marker2D" type="Marker2D" parent="."]

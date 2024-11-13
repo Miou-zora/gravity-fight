@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwoxacx2fseq3"
-path="res://.godot/imported/enemyWalking_2.png-67c480ed60c35e95f5acb0436246b935.ctex"
+uid="uid://bb38tgr72objc"
+path="res://.godot/imported/dash.png-cfe4824916b97d992e186eab7e29284c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/enemyWalking_2.png"
-dest_files=["res://.godot/imported/enemyWalking_2.png-67c480ed60c35e95f5acb0436246b935.ctex"]
+source_file="res://art/dash.png"
+dest_files=["res://.godot/imported/dash.png-cfe4824916b97d992e186eab7e29284c.ctex"]
 
 [params]
 

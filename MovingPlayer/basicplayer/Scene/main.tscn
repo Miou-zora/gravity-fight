@@ -1,22 +1,19 @@
-[gd_scene load_steps=9 format=3 uid="uid://wwhbos7t6jkk"]
+[gd_scene load_steps=7 format=3 uid="uid://wwhbos7t6jkk"]
 
 [ext_resource type="Script" path="res://main.gd" id="1_hfhsq"]
-[ext_resource type="PackedScene" uid="uid://bsgdnwubo1xol" path="res://Scene/mob.tscn" id="2_awt43"]
 [ext_resource type="PackedScene" uid="uid://bwgk8dbilb7q" path="res://Scene/player.tscn" id="2_vxami"]
-[ext_resource type="PackedScene" uid="uid://bbgiwt14rfj3d" path="res://Scene/apple_tree.tscn" id="4_mq0j4"]
+[ext_resource type="PackedScene" uid="uid://bbgiwt14rfj3d" path="res://Scene/dash.tscn" id="4_mq0j4"]
 [ext_resource type="PackedScene" uid="uid://dyl3kuly8mj6b" path="res://Scene/inventory.tscn" id="5_3cif5"]
-[ext_resource type="Texture2D" uid="uid://dmfjb7hp4g0wx" path="res://art/inventory-background.png" id="5_ro16m"]
-[ext_resource type="PackedScene" uid="uid://drym11rdity0k" path="res://Scene/item2.tscn" id="7_m1g6n"]
+[ext_resource type="PackedScene" uid="uid://drym11rdity0k" path="res://Scene/heal.tscn" id="7_m1g6n"]
 
 [sub_resource type="Curve2D" id="Curve2D_nrntj"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 519, -353, 0, 0, 0, 0, 1698, -13, 0, 0, 0, 0, 595, 15, 0, 0, 0, 0, 480, 0, 0, 0, 0, 0, 480, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
 }
-point_count = 5
+point_count = 8
 
 [node name="Main" type="Node"]
 script = ExtResource("1_hfhsq")
-mob_scene = ExtResource("2_awt43")
 
 [node name="ScoreTimer" type="Timer" parent="."]
 
@@ -25,82 +22,48 @@ wait_time = 2.0
 one_shot = true
 
 [node name="StartPosition" type="Marker2D" parent="."]
-position = Vector2(240, 450)
+position = Vector2(248, 377)
 
 [node name="Player" parent="." instance=ExtResource("2_vxami")]
 position = Vector2(220, 236)
 
 [node name="MobPath" type="Path2D" parent="."]
-position = Vector2(0, -1)
+visible = false
+position = Vector2(65, 356)
 curve = SubResource("Curve2D_nrntj")
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath"]
+rotation = -0.597282
 
-[node name="arbre1" parent="." instance=ExtResource("4_mq0j4")]
-position = Vector2(376, 515)
+[node name="dash1" parent="." instance=ExtResource("4_mq0j4")]
+position = Vector2(409, 495)
 scale = Vector2(3, 3)
 
-[node name="arbre2" parent="." instance=ExtResource("4_mq0j4")]
-position = Vector2(104, 491)
+[node name="dash2" parent="." instance=ExtResource("4_mq0j4")]
+position = Vector2(186, 554)
 scale = Vector2(3, 3)
 
-[node name="arbre3" parent="." instance=ExtResource("4_mq0j4")]
+[node name="dash3" parent="." instance=ExtResource("4_mq0j4")]
 position = Vector2(366, 176)
 scale = Vector2(3, 3)
 
-[node name="item2" parent="." instance=ExtResource("7_m1g6n")]
-position = Vector2(68, 238)
+[node name="heal" parent="." instance=ExtResource("7_m1g6n")]
+position = Vector2(55, 219)
 scale = Vector2(2.5, 2.5)
 
-[node name="Control" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_left = 382.0
-offset_top = 685.0
-offset_right = 515.0
-offset_bottom = 725.0
+[node name="heal1" parent="." instance=ExtResource("7_m1g6n")]
+position = Vector2(171, 106)
+scale = Vector2(2.5, 2.5)
 
-[node name="GridContainer" type="GridContainer" parent="Control"]
-layout_direction = 1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 3.366
-anchor_top = 5.826
-anchor_right = 3.366
-anchor_bottom = 5.826
-offset_left = -448.678
-offset_top = -233.04
-offset_right = -356.678
-offset_bottom = -193.04
-columns = 3
-
-[node name="TextureRect" type="TextureRect" parent="Control/GridContainer"]
-texture_filter = 3
-custom_minimum_size = Vector2(28, 28)
-layout_mode = 2
-texture = ExtResource("5_ro16m")
-expand_mode = 1
-
-[node name="TextureRect2" type="TextureRect" parent="Control/GridContainer"]
-texture_filter = 3
-custom_minimum_size = Vector2(28, 28)
-layout_mode = 2
-texture = ExtResource("5_ro16m")
-expand_mode = 1
-
-[node name="TextureRect3" type="TextureRect" parent="Control/GridContainer"]
-texture_filter = 3
-custom_minimum_size = Vector2(28, 28)
-layout_mode = 2
-texture = ExtResource("5_ro16m")
-expand_mode = 1
+[node name="heal2" parent="." instance=ExtResource("7_m1g6n")]
+position = Vector2(70, 405)
+scale = Vector2(2.5, 2.5)
 
 [node name="inventory" parent="." instance=ExtResource("5_3cif5")]
-offset_left = 357.0
-offset_top = 673.0
-offset_right = 357.0
-offset_bottom = 673.0
+offset_left = 282.0
+offset_top = 609.0
+offset_right = 282.0
+offset_bottom = 609.0
 
 [connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

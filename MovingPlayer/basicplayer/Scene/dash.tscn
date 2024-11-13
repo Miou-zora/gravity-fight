@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbgiwt14rfj3d"]
+
+[ext_resource type="Script" path="res://dash.gd" id="1_i7eun"]
+[ext_resource type="Texture2D" uid="uid://cpiq5tcif7wxv" path="res://art/dashing.png" id="2_nb1gm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fqluh"]
+radius = 26.0192
+
+[node name="dash" type="Node2D" groups=["dash"]]
+script = ExtResource("1_i7eun")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-8.9407e-08, 2.98023e-08)
+scale = Vector2(0.0681818, 0.0648148)
+texture = ExtResource("2_nb1gm")
+
+[node name="Pickable_area" type="Area2D" parent="." groups=["dash"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["dash"]]
+shape = SubResource("CircleShape2D_fqluh")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[connection signal="area_entered" from="Pickable_area" to="." method="_on_pickable_area_area_entered"]
+[connection signal="area_exited" from="Pickable_area" to="." method="_on_pickable_area_area_exited"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7k53kgq34euj"
-path="res://.godot/imported/survivalgame-trees.png-1fdda3022cd8a43fa60d45712611542a.ctex"
+uid="uid://cpiq5tcif7wxv"
+path="res://.godot/imported/dashing.png-44954a573f26f82d2345ad49379fa136.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/survivalgame-trees.png"
-dest_files=["res://.godot/imported/survivalgame-trees.png-1fdda3022cd8a43fa60d45712611542a.ctex"]
+source_file="res://art/dashing.png"
+dest_files=["res://.godot/imported/dashing.png-44954a573f26f82d2345ad49379fa136.ctex"]
 
 [params]
 
