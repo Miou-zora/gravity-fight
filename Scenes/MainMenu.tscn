@@ -1,6 +1,19 @@
-[gd_scene load_steps=2 format=3 uid="uid://c8gar8ad3vayq"]
+[gd_scene load_steps=5 format=3 uid="uid://c8gar8ad3vayq"]
 
 [ext_resource type="Script" path="res://Scripts/GameLauncher.gd" id="1_m0j7y"]
+[ext_resource type="Script" path="res://Scripts/LabelExposer.gd" id="2_7vxxd"]
+
+[sub_resource type="SystemFont" id="SystemFont_i4e3u"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cbtb4"]
+font = SubResource("SystemFont_i4e3u")
+font_size = 56
+font_color = Color(1, 0.576471, 0.831373, 1)
+outline_size = 4
+outline_color = Color(0.999997, 0.168001, 0.75252, 1)
+shadow_size = 13
+shadow_color = Color(0.999998, 0.337377, 0.774116, 0.388235)
+shadow_offset = Vector2(0.85, 1)
 
 [node name="Menu" type="Control"]
 layout_mode = 3
@@ -54,6 +67,18 @@ text = "Add Player"
 z_index = 5
 layout_mode = 2
 text = "Launch Game"
+
+[node name="GravityFightTitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 217.0
+grow_horizontal = 2
+text = "GRAVITY FIGHT"
+label_settings = SubResource("LabelSettings_cbtb4")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_7vxxd")
 
 [connection signal="pressed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/AddPlayerButton" to="." method="_on_add_player_button_pressed"]
 [connection signal="pressed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/LaunchGameButton" to="." method="_on_launch_game_button_pressed"]

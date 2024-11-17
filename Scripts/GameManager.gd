@@ -35,12 +35,12 @@ func load_end_game():
 	return
 
 func add_player(player: Player):
-	player.playerId = len(players)
+	player.player_id = len(players)
 	self.players.append(player)
-	print("player {playerId} added".format({"playerId": player.playerId}))
+	print("player {playerId} added".format({"playerId": player.player_id}))
 
 # Events
-func on_stage_end():
+func on_stage_end(winned_id: int):
 	curr_stage_nbr += 1
 	match game_settings.game_end_condition:
 		game_settings.GameEndCondition.FIXED_STAGES:
@@ -52,6 +52,10 @@ func on_stage_end():
 				if player.game_enemies_killed_nbr >= game_settings.kills_limit:
 					load_end_game()
 					return
+		game_settings.GameEndCondition.STAGE_WIN_NUMBER:
+			if players[winned_id].game_stage_wins_nbr >= game_settings.stage_wins_limit:
+				load_end_game()
+				return
 	var stage_scene_index := randi_range(0, len(stage_scenes) - 1)
 	get_tree().change_scene_to_file(stage_scenes[stage_scene_index])
 	return

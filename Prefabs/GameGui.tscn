@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://bvrv4a771xj54"]
+
+[ext_resource type="Script" path="res://Scripts/GameMenu.gd" id="1_dbq8i"]
+
+[sub_resource type="GDScript" id="GDScript_1gsjn"]
+
+[node name="GameGui" type="CanvasLayer"]
+script = ExtResource("1_dbq8i")
+
+[node name="StopwatchStageTimer" type="Timer" parent="."]
+
+[node name="GoToMainMenu" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -146.0
+offset_top = -96.0
+offset_right = -5.0
+offset_bottom = -65.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Go to Main Menu"
+
+[node name="KillPlayer1" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -137.0
+offset_right = -6.0
+offset_bottom = -106.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Player 0 kill player 1"
+text = "Kill Player 1"
+
+[node name="EndStage" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -89.0
+offset_top = -174.0
+offset_right = -6.0
+offset_bottom = -143.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "Player 0 kill player 1"
+text = "End stage"
+
+[node name="TimeLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -96.0
+offset_bottom = 48.0
+grow_horizontal = 0
+text = "00:00"
+vertical_alignment = 2
+script = SubResource("GDScript_1gsjn")
+
+[connection signal="pressed" from="GoToMainMenu" to="." method="_on_go_to_main_menu_pressed"]
