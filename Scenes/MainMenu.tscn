@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://c8gar8ad3vayq"]
+[gd_scene load_steps=12 format=3 uid="uid://c8gar8ad3vayq"]
 
 [ext_resource type="Script" path="res://Scripts/GameLauncher.gd" id="1_m0j7y"]
 [ext_resource type="Script" path="res://Scripts/LabelExposer.gd" id="2_7vxxd"]
@@ -15,24 +15,52 @@ shadow_size = 13
 shadow_color = Color(0.999998, 0.337377, 0.774116, 0.388235)
 shadow_offset = Vector2(0.85, 1)
 
-[node name="Menu" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[sub_resource type="SystemFont" id="SystemFont_ne87t"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v1uvx"]
+font = SubResource("SystemFont_ne87t")
+font_size = 23
+font_color = Color(1, 0.215686, 1, 1)
+outline_size = 1
+outline_color = Color(1, 0.168627, 1, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_h8xc3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kxvu3"]
+font = SubResource("SystemFont_h8xc3")
+font_size = 18
+font_color = Color(1, 0.721569, 1, 1)
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_4xxf4"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_fe4gr"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_mqmb8"]
+
+[node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("menu_pages")]
 script = ExtResource("1_m0j7y")
+menu_pages = [NodePath("ColorRect/GameSettings"), NodePath("ColorRect/StageSettings"), NodePath("ColorRect/Launcher")]
 
 [node name="ColorRect" type="ColorRect" parent="."]
 custom_minimum_size = Vector2(100, 100)
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.419813, 0.419813, 0.419813, 1)
+
+[node name="GravityFightTitle" type="Label" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 217.0
+grow_horizontal = 2
+text = "GRAVITY FIGHT"
+label_settings = SubResource("LabelSettings_cbtb4")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_7vxxd")
 
 [node name="GameSettings" type="PanelContainer" parent="ColorRect"]
 layout_mode = 1
@@ -56,29 +84,230 @@ theme_override_constants/margin_right = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/GameSettings/MarginContainer"]
 layout_mode = 2
+
+[node name="Title" type="Label" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Game Settings"
+label_settings = SubResource("LabelSettings_v1uvx")
+
+[node name="Subtitle" type="Label" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Game end condition"
+label_settings = SubResource("LabelSettings_kxvu3")
+
+[node name="CheckBox" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+button_group = SubResource("ButtonGroup_4xxf4")
+text = "Kill number"
+
+[node name="CheckBox2" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_4xxf4")
+text = "Stage win number"
+
+[node name="CheckBox3" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_4xxf4")
+text = "Fixed stage number"
+
+[node name="CheckBox4" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_4xxf4")
+text = "User input"
+
+[node name="SpinBox" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+value = 5.0
+prefix = "Limited to"
+suffix = "stages"
+
+[node name="SpinBox2" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+value = 5.0
+prefix = "Limited to"
+suffix = "kills"
+
+[node name="SpinBox3" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+value = 5.0
+prefix = "Limited to"
+suffix = "wins"
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="NextButton" type="Button" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+text = "Next"
+
+[node name="StageSettings" type="PanelContainer" parent="ColorRect"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -198.0
+offset_top = -109.0
+offset_right = 197.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/StageSettings"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/StageSettings/MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Stage Settings"
+label_settings = SubResource("LabelSettings_v1uvx")
+
+[node name="Subtitle" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Stage game mode"
+label_settings = SubResource("LabelSettings_kxvu3")
+
+[node name="CheckBox" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+button_group = SubResource("ButtonGroup_fe4gr")
+text = "Free for all"
+
+[node name="CheckBox2" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_fe4gr")
+text = "Teams
+"
+
+[node name="Subtitle2" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Stage life mode"
+label_settings = SubResource("LabelSettings_kxvu3")
+
+[node name="CheckBox3" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_pressed = true
+button_group = SubResource("ButtonGroup_mqmb8")
+text = "One life"
+
+[node name="CheckBox4" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_mqmb8")
+text = "Multiple lives"
+
+[node name="CheckBox5" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+button_group = SubResource("ButtonGroup_mqmb8")
+text = "Infinite lives"
+
+[node name="Subtitle3" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Stage end condition"
+label_settings = SubResource("LabelSettings_kxvu3")
+
+[node name="CheckBox6" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Last standing"
+
+[node name="CheckBox7" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Kill limit"
+
+[node name="CheckBox8" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Time limit"
+
+[node name="CheckBox9" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "User limit"
+
+[node name="SpinBox" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+suffix = "lives per player"
+
+[node name="SpinBox2" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+suffix = "lives per team"
+
+[node name="SpinBox3" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+value = 100.0
+prefix = "Time limit:"
+suffix = "s"
+
+[node name="SpinBox4" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_mode = 2
+value = 10.0
+prefix = "Kill limit:"
+suffix = "kills"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+layout_direction = 2
+layout_mode = 2
+theme_override_constants/separation = 200
+alignment = 1
+
+[node name="BackButton" type="Button" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Back"
+
+[node name="NextButton" type="Button" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Next"
+
+[node name="Launcher" type="PanelContainer" parent="ColorRect"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -198.0
+offset_top = -109.0
+offset_right = 197.0
+offset_bottom = 127.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect/Launcher"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/Launcher/MarginContainer"]
+layout_mode = 2
 theme_override_constants/separation = 7
 
-[node name="AddPlayerButton" type="Button" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="AddPlayerButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
 z_index = 5
 layout_mode = 2
 text = "Add Player"
 
-[node name="LaunchGameButton" type="Button" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="LaunchGameButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
 z_index = 5
 layout_mode = 2
 text = "Launch Game"
 
-[node name="GravityFightTitle" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 217.0
-grow_horizontal = 2
-text = "GRAVITY FIGHT"
-label_settings = SubResource("LabelSettings_cbtb4")
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("2_7vxxd")
+[node name="BackButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Back"
 
-[connection signal="pressed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/AddPlayerButton" to="." method="_on_add_player_button_pressed"]
-[connection signal="pressed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/LaunchGameButton" to="." method="_on_launch_game_button_pressed"]
+[connection signal="pressed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/MarginContainer/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/AddPlayerButton" to="." method="_on_add_player_button_pressed"]
+[connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/LaunchGameButton" to="." method="_on_launch_game_button_pressed"]
+[connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

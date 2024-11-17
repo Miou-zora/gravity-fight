@@ -39,7 +39,7 @@ var lives_per_player: int = 3
 var lives_per_team: int = 3
 
 # Time limit for each stage (in seconds; -1 means infinite time)
-var time_limit: float = 10
+var time_limit: float = 100
 
 # Stage end condition (e.g., last standing, kill limit)
 var stage_end_condition: StageEndCondition = StageEndCondition.LAST_STANDING
