@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://by31dcjd35v1g"]
+
+[ext_resource type="Script" path="res://Scripts/Bullet.gd" id="1_8ovwi"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_unxe8"]
+
+[node name="Bullet" type="RigidBody2D"]
+mass = 0.1
+gravity_scale = 0.0
+script = ExtResource("1_8ovwi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_unxe8")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

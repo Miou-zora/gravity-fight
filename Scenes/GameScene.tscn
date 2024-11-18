@@ -49,7 +49,7 @@ shape = SubResource("CircleShape2D_4byo2")
 [node name="Objects" type="Node" parent="Environment"]
 editor_description = "power ups"
 
-[node name="Players" type="Node2D" parent="."]
+[node name="Players" type="Node2D" parent="." groups=["Player"]]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="Players"]
 position = Vector2(42, 34)
@@ -104,6 +104,7 @@ grow_horizontal = 0
 tooltip_text = "Player 0 kill player 1"
 text = "End stage"
 
+[connection signal="input_event" from="Players/CharacterBody2D" to="Players/CharacterBody2D" method="_on_input_event"]
 [connection signal="pressed" from="GUI/GoToMainMenu" to="GUI" method="_on_go_to_main_menu_pressed"]
 [connection signal="pressed" from="GUI/KillPlayer1" to="." method="_on_player_kill" binds= [0, 1]]
 [connection signal="pressed" from="GUI/EndStage" to="." method="end_stage" binds= [0]]
