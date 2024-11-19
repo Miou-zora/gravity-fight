@@ -4,6 +4,8 @@ var player_scene: PackedScene = preload("res://Prefabs/Player.tscn")
 @export var spawn_points : Array[Node]
 
 const START_TIME = 3
+const PROJECTILE_DISTANCE = 50
+const PROJECTILE_VELOCITY = 1000
 
 # Stage configuration
 var stage_settings : StageSettings
@@ -47,6 +49,7 @@ func spawn_player(player_id: int):
 	players[player_id].instance = player
 	players[player_id].instance.set_device_id(players[player_id].device_id)
 	players[player_id].instance.set_player_id(players[player_id].player_id)
+	player.connect("shoot", _on_player_shoot)
 	return
 
 func end_stage_by_kills():
@@ -69,6 +72,16 @@ func end_stage(winned_id: int):
 			player.game_stage_wins_nbr += 1
 		player.instance = null
 	GameManager.on_stage_end(winned_id)
+
+func _on_player_shoot(bullet_prefab: PackedScene, direction: float, location: Vector2, player_id: int):
+	var spawned_bullet = bullet_prefab.instantiate()
+
+	add_child(spawned_bullet)
+	spawned_bullet.shooter_id = player_id
+	spawned_bullet.rotation = direction
+	spawned_bullet.position = location + Vector2(PROJECTILE_DISTANCE, 0).rotated(direction - PI / 2)
+	spawned_bullet.linear_velocity = Vector2(PROJECTILE_VELOCITY, 0).rotated(direction - PI / 2)
+	spawned_bullet.connect("kill_player", _on_player_kill)
 
 # Events
 func _on_player_kill(killer_id: int, killed_id: int):

@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://b1cn084drjsmp"]
 
 [ext_resource type="Script" path="res://Scripts/LabelExposer.gd" id="1_6cfwt"]
-[ext_resource type="Script" path="res://Scenes/EndSceneManager.gd" id="1_qtibq"]
+[ext_resource type="Script" path="res://Scripts/EndSceneManager.gd" id="1_qtibq"]
 
 [sub_resource type="SystemFont" id="SystemFont_i4e3u"]
 

@@ -5,21 +5,27 @@ extends CharacterBody2D
 @export var device_id: int = 0
 @export var player_id: int = 0
 
-func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("first_shoot"):
-		first_shoot(delta)
+signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
 
-func first_shoot(_delta: float): # delta is not used here but it should be used for a delay
+const RECOIL_TIME = 0.2
+var is_recoilling = false
+
+func _ready() -> void:
+	$RecoilTimer.wait_time = RECOIL_TIME
+
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
+		first_shoot()
+
+func first_shoot():
 	if bullet_prefab == null:
 		print("No bullet prefab assigned ;-;")
 		return
-	var bullet = bullet_prefab.instantiate() as RigidBody2D
-	bullet.ShooterName = self.name
-	bullet.transform = self.transform
-	bullet.rotation = self.transform.get_rotation()
-	bullet.linear_velocity = Vector2(1000, 0).rotated(self.transform.get_rotation() - PI / 2)
-	bullet.position = bullet.position + Vector2(30, 0).rotated(self.transform.get_rotation() - PI / 2)
-	get_parent().get_parent().add_child(bullet)
+	if is_recoilling == true:
+		return
+	shoot.emit(bullet_prefab, rotation, position, player_id)
+	is_recoilling = true
+	$RecoilTimer.start();
 
 func _physics_process(delta):
 	var acceleration = Vector2.ZERO
@@ -44,3 +50,6 @@ func set_device_id(new_device_id: int) -> void:
 func set_player_id(new_player_id: int) -> void:
 	self.player_id = new_player_id
 	return
+
+func _on_recoil_timer_timeout() -> void:
+	is_recoilling = false

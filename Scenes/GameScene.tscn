@@ -14,7 +14,7 @@ spawn_points = [NodePath("Players/SpawnPoint"), NodePath("Players/SpawnPoint2"),
 one_shot = true
 
 [node name="StartTimer" type="Timer" parent="."]
-wait_time = 3.0
+wait_time = 2.0
 one_shot = true
 autostart = true
 
@@ -51,6 +51,11 @@ script = ExtResource("1_wwocr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Map/RigidBody2D3"]
 shape = SubResource("CircleShape2D_4byo2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Map"]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Map/StaticBody2D"]
+polygon = PackedVector2Array(-4, -10, 1158, -14, 1157, 650, 0, 650, 0, 691, 1200, 696, 1202, -58, 398, -61, -64, -58, -56, 694, 1, 693)
 
 [node name="Objects" type="Node" parent="Environment"]
 editor_description = "power ups"
