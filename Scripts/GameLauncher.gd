@@ -43,6 +43,7 @@ func add_player_with_device(device: int) -> void:
 	var player_instance = load("res://Prefabs/Player.tscn").instantiate()
 	$Players.add_child(player_instance)
 	player_instance.set_device_id(device)
+	player_instance.set_player_id(player.player_id)
 	player_instance.position.x = (int($Players/SpawnPoint.position.x) + 50 * device) % DisplayServer.screen_get_size().x
 	player_instance.position.y = (int($Players/SpawnPoint.position.y) + 50 * device) % DisplayServer.screen_get_size().y
 

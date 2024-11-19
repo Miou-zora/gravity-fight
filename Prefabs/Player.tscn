@@ -1,16 +1,16 @@
-[gd_scene load_steps=2 format=3 uid="uid://grwtm8sc3why"]
+[gd_scene load_steps=3 format=3 uid="uid://grwtm8sc3why"]
 
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="1_wdgdm"]
 
-[node name="CharacterBody2D" type="CharacterBody2D" groups=["Player"]]
-position = Vector2(42, 34)
-script = ExtResource("1_wdgdm")
+[sub_resource type="CircleShape2D" id="CircleShape2D_46ksv"]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2(0, -14)
-polygon = PackedVector2Array(0, 0, -10, 25, 10, 25)
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_wdgdm")
 
 [node name="RecoilTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_46ksv")
 
 [connection signal="timeout" from="RecoilTimer" to="." method="_on_recoil_timer_timeout"]
