@@ -17,11 +17,35 @@ func _ready() -> void:
 	assert(stageGameModeGroup != null, "No stage game mode group")
 	assert(stageLifeModeGroup != null, "No stage life mode group")
 	game_settings = GameSettings.new()
-	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	gameEndConditionGroup.connect("pressed", _on_game_end_condition_button_pressed)
 	stageEndConditionGroup.connect("pressed", _on_stage_end_condition_button_pressed)
 	stageGameModeGroup.connect("pressed", _on_stage_game_mode_button_pressed)
 	stageLifeModeGroup.connect("pressed", _on_stage_life_mode_button_pressed)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventJoypadButton:
+		if not GameManager.has_device(event.device):
+			add_player_with_device(event.device)
+	if event is InputEventKey:
+		match event.as_text_key_label():
+			"Z", "Q", "S", "D", "Space":
+				if not GameManager.has_device(-1):
+					add_player_with_device(-1)
+			"Up", "Left", "Down", "Right", "Ctrl":
+				if not GameManager.has_device(-2):
+					add_player_with_device(-2)
+
+func add_player_with_device(device: int) -> void:
+	var player = Player.new()
+	player.device_id = device
+
+	GameManager.add_player(player)
+	var player_instance = load("res://Prefabs/Player.tscn").instantiate()
+	$Players.add_child(player_instance)
+	player_instance.set_device_id(device)
+	player_instance.position.x = (int($Players/SpawnPoint.position.x) + 50 * device) % DisplayServer.screen_get_size().x
+	player_instance.position.y = (int($Players/SpawnPoint.position.y) + 50 * device) % DisplayServer.screen_get_size().y
+
 
 func _on_add_player_button_pressed() -> void:
 	GameManager.add_player(Player.new())
@@ -32,16 +56,6 @@ func _on_launch_game_button_pressed() -> void:
 		return
 	$ColorRect/Launcher/MarginContainer/VBoxContainer/Warning.hide()
 	GameManager.launch_game(game_settings)
-
-func _on_joy_connection_changed(device: int, connected: bool) -> void:
-	if connected:
-		var player = Player.new()
-		player.device_id = device
-
-		print("Joypad connected")
-		GameManager.add_player(player)
-	else:
-		print("Joypad disconnected")
 
 func _on_next_button_pressed() -> void:
 	assert(curr_page_index < len(menu_pages) - 1, "No next page")

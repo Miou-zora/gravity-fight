@@ -327,6 +327,11 @@ text = "Launch Game"
 layout_mode = 2
 text = "Back"
 
+[node name="Players" type="Node2D" parent="."]
+
+[node name="SpawnPoint" type="Marker2D" parent="Players"]
+position = Vector2(176, 366)
+
 [connection signal="value_changed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit" to="." method="_on_stages_limit_value_changed"]
 [connection signal="value_changed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/KillsLimit" to="." method="_on_kills_limit_value_changed"]
 [connection signal="value_changed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit" to="." method="_on_stages_win_limit_value_changed"]

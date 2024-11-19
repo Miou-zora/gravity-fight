@@ -39,6 +39,12 @@ func add_player(player: Player):
 	self.players.append(player)
 	print("player {playerId} added".format({"playerId": player.player_id}))
 
+func has_device(device_id: int) -> bool:
+	for player in players:
+		if player.device_id == device_id:
+			return true
+	return false
+
 # Events
 func on_stage_end(winned_id: int):
 	curr_stage_nbr += 1
