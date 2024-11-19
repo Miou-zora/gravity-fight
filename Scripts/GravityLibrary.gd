@@ -1,6 +1,6 @@
 extends Node
 
-const GRAVITY = 9.8 * 10
+const GRAVITY = 980
 
 func calculate_gravity(object: RigidBody2D, objects_list: Array, delta: float) -> Vector2:
 	var final_acceleration = Vector2.ZERO
