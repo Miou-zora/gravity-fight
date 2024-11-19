@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://cyxh4fqtwnpra"]
+
+[ext_resource type="Texture2D" uid="uid://bsedwldtqfnuv" path="res://Assets/Sprites/items/dashing.png" id="1_8soen"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_img0b"]
+radius = 93.0054
+
+[node name="Dash" type="Node2D" groups=["dash"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.277548, 0.268518)
+texture = ExtResource("1_8soen")
+
+[node name="Pickable_area" type="Area2D" parent="." groups=["dash"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["dash"]]
+shape = SubResource("CircleShape2D_img0b")
+
+[node name="Marker2D" type="Marker2D" parent="."]

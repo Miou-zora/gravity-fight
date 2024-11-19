@@ -4,6 +4,8 @@ extends CharacterBody2D
 @export var bullet_prefab: PackedScene = preload("res://Prefabs/Bullet.tscn")
 @export var device_id: int = 0
 @export var player_id: int = 0
+var dash_distance = 200
+var base_speed = 10
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
 
@@ -63,6 +65,39 @@ func set_player_id(new_player_id: int) -> void:
 	add_child(sprite)
 	return
 
+func _on_area_entered(area: Area2D) -> void:
+	print("je rentre")
+	if area.is_in_group("dash"):
+		apply_dash()
+		area.queue_free()
+	elif area.is_in_group("speedboost"):
+		apply_speedboost()
+		area.queue_free()
+
+func apply_speedboost():
+	speed *= 1.5
+	print("Speedboost appliqué, nouvelle vitesse :", speed)
+	await get_tree().create_timer(5).timeout
+	speed = base_speed
+	print("Speedboost terminé, vitesse réinitialisée :", speed)
+	
+func apply_dash():
+	var dash_distance = 150 
+	if velocity.length() > 0:
+		position += velocity.normalized() * dash_distance
+		print("Dash effectué dans la direction :", velocity.normalized())
+	else:
+		print("Aucune direction valide pour le dash (joueur immobile)")
 
 func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	print("je rentre")
+	if area.is_in_group("dash"):
+		apply_dash()
+		area.get_parent().queue_free()
+	elif area.is_in_group("speedboost"):
+		apply_speedboost()
+		area.get_parent().queue_free()
