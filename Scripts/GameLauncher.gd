@@ -1,10 +1,143 @@
 extends Node
 
-var game_settings : GameSettings = GameSettings.new()
+var game_settings : GameSettings
+
+@export var gameEndConditionGroup: ButtonGroup
+@export var stageEndConditionGroup: ButtonGroup
+@export var stageGameModeGroup: ButtonGroup
+@export var stageLifeModeGroup: ButtonGroup
+
+@export var menu_pages: Array[Node]
+var curr_page_index := 0
+
+func _ready() -> void:
+	assert(len(menu_pages) > 0, "No menu pages")
+	assert(gameEndConditionGroup != null, "No game end condition group")
+	assert(stageEndConditionGroup != null, "No stage end condition group")
+	assert(stageGameModeGroup != null, "No stage game mode group")
+	assert(stageLifeModeGroup != null, "No stage life mode group")
+	game_settings = GameSettings.new()
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+	gameEndConditionGroup.connect("pressed", _on_game_end_condition_button_pressed)
+	stageEndConditionGroup.connect("pressed", _on_stage_end_condition_button_pressed)
+	stageGameModeGroup.connect("pressed", _on_stage_game_mode_button_pressed)
+	stageLifeModeGroup.connect("pressed", _on_stage_life_mode_button_pressed)
 
 func _on_add_player_button_pressed() -> void:
 	GameManager.add_player(Player.new())
 
-
 func _on_launch_game_button_pressed() -> void:
+	if (len(GameManager.players) < 2):
+		$ColorRect/Launcher/MarginContainer/VBoxContainer/Warning.show()
+		return
+	$ColorRect/Launcher/MarginContainer/VBoxContainer/Warning.hide()
 	GameManager.launch_game(game_settings)
+
+func _on_joy_connection_changed(device: int, connected: bool) -> void:
+	if connected:
+		var player = Player.new()
+		player.device_id = device
+
+		print("Joypad connected")
+		GameManager.add_player(player)
+	else:
+		print("Joypad disconnected")
+
+func _on_next_button_pressed() -> void:
+	assert(curr_page_index < len(menu_pages) - 1, "No next page")
+	menu_pages[curr_page_index].hide()
+	curr_page_index += 1
+	menu_pages[curr_page_index].show()
+
+func _on_back_button_pressed() -> void:
+	assert(curr_page_index > 0, "No previous page")
+	menu_pages[curr_page_index].hide()
+	curr_page_index -= 1
+	menu_pages[curr_page_index].show()
+
+func _on_game_end_condition_button_pressed(button: Button) -> void:
+	var game_end_condition = button.name
+	$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit.hide()
+	$ColorRect/GameSettings/MarginContainer/VBoxContainer/KillsLimit.hide()
+	$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit.hide()
+
+	match game_end_condition:
+		"KillNumber":
+			game_settings.game_end_condition = GameSettings.GameEndCondition.KILL_NUMBER
+			$ColorRect/GameSettings/MarginContainer/VBoxContainer/KillsLimit.show()
+		"StageWinNumber":
+			game_settings.game_end_condition = GameSettings.GameEndCondition.STAGE_WIN_NUMBER
+			$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit.show()
+		"FixedStageNumber":
+			game_settings.game_end_condition = GameSettings.GameEndCondition.FIXED_STAGES
+			$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit.show()
+		"UserInput":
+			game_settings.game_end_condition = GameSettings.GameEndCondition.USER_INPUT
+
+func _on_stage_game_mode_button_pressed(button: Button) -> void:
+	var stage_game_mode = button.name
+
+	match stage_game_mode:
+		"FreeForAll":
+			game_settings.stage_settings.game_mode = StageSettings.GameMode.FREE_FOR_ALL
+		"Teams":
+			game_settings.stage_settings.game_mode = StageSettings.GameMode.TEAMS
+
+func _on_stage_life_mode_button_pressed(button: Button) -> void:
+	var stage_life_mode = button.name
+	$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer.hide()
+	$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerTeam.hide()
+
+	match stage_life_mode:
+		"OneLife":
+			game_settings.stage_settings.life_mode = StageSettings.LifeMode.ONE_LIFE
+		"MultipleLives":
+			game_settings.stage_settings.life_mode = StageSettings.LifeMode.MULTIPLE_LIVES
+			$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer.show()
+		"InfiniteLives":
+			game_settings.stage_settings.life_mode = StageSettings.LifeMode.INFINITE_LIVES
+
+func _on_stage_end_condition_button_pressed(button: Button) -> void:
+	var stage_end_condition = button.name
+	$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetKillLimit.hide()
+	$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit.hide()
+
+	match stage_end_condition:
+		"LastStanding":
+			game_settings.stage_settings.stage_end_condition = StageSettings.StageEndCondition.LAST_STANDING
+		"KillLimit":
+			game_settings.stage_settings.stage_end_condition = StageSettings.StageEndCondition.KILL_LIMIT
+			$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetKillLimit.show()
+		"TimeLimit":
+			game_settings.stage_settings.stage_end_condition = StageSettings.StageEndCondition.TIME_LIMIT
+			$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit.show()
+		"UserInput":
+			game_settings.stage_settings.stage_end_condition = StageSettings.StageEndCondition.USER_INPUT
+
+
+func _on_stages_limit_value_changed(value: float) -> void:
+	game_settings.stages_limit = value
+
+
+func _on_kills_limit_value_changed(value: float) -> void:
+	game_settings.kills_limit = value
+
+
+func _on_stages_win_limit_value_changed(value: float) -> void:
+	game_settings.stage_wins_limit = value
+
+
+func _on_lives_per_player_value_changed(value: float) -> void:
+	game_settings.stage_settings.lives_per_player = value
+
+
+func _on_lives_per_team_value_changed(value: float) -> void:
+	game_settings.stage_settings.lives_per_team = value
+
+
+func _on_set_kill_limit_value_changed(value: float) -> void:
+	game_settings.stage_settings.kill_limit = value
+
+
+func _on_set_time_limit_value_changed(value: float) -> void:
+	game_settings.stage_settings.time_limit = value
