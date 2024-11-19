@@ -13,6 +13,7 @@ var is_recoilling = false
 func _ready() -> void:
 	$RecoilTimer.wait_time = RECOIL_TIME
 
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
 		first_shoot()
@@ -49,7 +50,19 @@ func set_device_id(new_device_id: int) -> void:
 
 func set_player_id(new_player_id: int) -> void:
 	self.player_id = new_player_id
+	
+	var pngs = [
+		load("res://Assets/Sprites/ships/blue.png"),
+		load("res://Assets/Sprites/ships/brown.png"),
+		load("res://Assets/Sprites/ships/gray.png"),
+		load("res://Assets/Sprites/ships/purple.png"),
+	]
+	var sprite = Sprite2D.new()
+	sprite.texture = pngs[player_id % pngs.size()]
+	sprite.scale = Vector2(1.5, 1.5)
+	add_child(sprite)
 	return
+
 
 func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false

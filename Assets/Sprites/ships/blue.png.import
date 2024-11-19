@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sjy2f4bbqo73"
-path="res://.godot/imported/brown.png-a1cc9dbf9fac792d42182c6adc09425e.ctex"
+uid="uid://dvftic7pf25yu"
+path="res://.godot/imported/blue.png-a9c93128b79cd50dadee0c1fc22b62f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Assets/Sprites/ships/brown.png"
-dest_files=["res://.godot/imported/brown.png-a1cc9dbf9fac792d42182c6adc09425e.ctex"]
+source_file="res://Assets/Sprites/ships/blue.png"
+dest_files=["res://.godot/imported/blue.png-a9c93128b79cd50dadee0c1fc22b62f2.ctex"]
 
 [params]
 
