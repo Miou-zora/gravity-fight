@@ -28,3 +28,6 @@ func _on_stopwatch_timeout():
 
 func update_timer_label(new_time: int):
 	$TimeLabel.text = str(new_time)
+
+func _on_end_game_pressed() -> void:
+	GameManager.load_end_game()

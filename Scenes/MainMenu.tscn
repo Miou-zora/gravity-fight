@@ -1,12 +1,16 @@
-[gd_scene load_steps=12 format=3 uid="uid://c8gar8ad3vayq"]
+[gd_scene load_steps=13 format=3 uid="uid://c8gar8ad3vayq"]
 
 [ext_resource type="Script" path="res://Scripts/GameLauncher.gd" id="1_m0j7y"]
+[ext_resource type="ButtonGroup" uid="uid://dm4truc8njc2m" path="res://Configs/GameEndCondition.tres" id="2_2lj2x"]
 [ext_resource type="Script" path="res://Scripts/LabelExposer.gd" id="2_7vxxd"]
+[ext_resource type="ButtonGroup" uid="uid://bje6k5sl0epiy" path="res://Configs/StageGameMode.tres" id="4_cjxno"]
+[ext_resource type="ButtonGroup" uid="uid://b82qrskmb7ixb" path="res://Configs/StageLifeMode.tres" id="5_qe488"]
+[ext_resource type="ButtonGroup" uid="uid://dgf8v3fkoylix" path="res://Configs/StageEndCondition.tres" id="6_yyxcq"]
 
-[sub_resource type="SystemFont" id="SystemFont_i4e3u"]
+[sub_resource type="SystemFont" id="SystemFont_l1hjd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cbtb4"]
-font = SubResource("SystemFont_i4e3u")
+font = SubResource("SystemFont_l1hjd")
 font_size = 56
 font_color = Color(1, 0.576471, 0.831373, 1)
 outline_size = 4
@@ -31,14 +35,12 @@ font = SubResource("SystemFont_h8xc3")
 font_size = 18
 font_color = Color(1, 0.721569, 1, 1)
 
-[sub_resource type="ButtonGroup" id="ButtonGroup_4xxf4"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_fe4gr"]
-
-[sub_resource type="ButtonGroup" id="ButtonGroup_mqmb8"]
-
 [node name="Menu" type="CanvasLayer" node_paths=PackedStringArray("menu_pages")]
 script = ExtResource("1_m0j7y")
+gameEndConditionGroup = ExtResource("2_2lj2x")
+stageEndConditionGroup = ExtResource("6_yyxcq")
+stageGameModeGroup = ExtResource("4_cjxno")
+stageLifeModeGroup = ExtResource("5_qe488")
 menu_pages = [NodePath("ColorRect/GameSettings"), NodePath("ColorRect/StageSettings"), NodePath("ColorRect/Launcher")]
 
 [node name="ColorRect" type="ColorRect" parent="."]
@@ -95,40 +97,42 @@ layout_mode = 2
 text = "Game end condition"
 label_settings = SubResource("LabelSettings_kxvu3")
 
-[node name="CheckBox" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="KillNumber" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
 button_pressed = true
-button_group = SubResource("ButtonGroup_4xxf4")
+button_group = ExtResource("2_2lj2x")
 text = "Kill number"
 
-[node name="CheckBox2" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="StageWinNumber" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_4xxf4")
+button_group = ExtResource("2_2lj2x")
 text = "Stage win number"
 
-[node name="CheckBox3" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="FixedStageNumber" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_4xxf4")
+button_group = ExtResource("2_2lj2x")
 text = "Fixed stage number"
 
-[node name="CheckBox4" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="UserInput" type="CheckBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_4xxf4")
+button_group = ExtResource("2_2lj2x")
 text = "User input"
 
-[node name="SpinBox" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="StagesLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 value = 5.0
 prefix = "Limited to"
 suffix = "stages"
 
-[node name="SpinBox2" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="KillsLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
 value = 5.0
 prefix = "Limited to"
 suffix = "kills"
 
-[node name="SpinBox3" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+[node name="StagesWinLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 value = 5.0
 prefix = "Limited to"
@@ -177,15 +181,15 @@ layout_mode = 2
 text = "Stage game mode"
 label_settings = SubResource("LabelSettings_kxvu3")
 
-[node name="CheckBox" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="FreeForAll" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
 button_pressed = true
-button_group = SubResource("ButtonGroup_fe4gr")
+button_group = ExtResource("4_cjxno")
 text = "Free for all"
 
-[node name="CheckBox2" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="Teams" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_fe4gr")
+button_group = ExtResource("4_cjxno")
 text = "Teams
 "
 
@@ -194,62 +198,74 @@ layout_mode = 2
 text = "Stage life mode"
 label_settings = SubResource("LabelSettings_kxvu3")
 
-[node name="CheckBox3" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="OneLife" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
 button_pressed = true
-button_group = SubResource("ButtonGroup_mqmb8")
+button_group = ExtResource("5_qe488")
 text = "One life"
 
-[node name="CheckBox4" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="MultipleLives" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_mqmb8")
+button_group = ExtResource("5_qe488")
 text = "Multiple lives"
 
-[node name="CheckBox5" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="InfiniteLives" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-button_group = SubResource("ButtonGroup_mqmb8")
+button_group = ExtResource("5_qe488")
 text = "Infinite lives"
+
+[node name="LivesPerPlayer" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+value = 3.0
+suffix = "lives per player"
+
+[node name="LivesPerTeam" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+value = 3.0
+suffix = "lives per team"
 
 [node name="Subtitle3" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Stage end condition"
 label_settings = SubResource("LabelSettings_kxvu3")
 
-[node name="CheckBox6" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="LastStanding" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
+button_pressed = true
+button_group = ExtResource("6_yyxcq")
 text = "Last standing"
 
-[node name="CheckBox7" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="KillLimit" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
+button_group = ExtResource("6_yyxcq")
 text = "Kill limit"
 
-[node name="CheckBox8" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="TimeLimit" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
+button_group = ExtResource("6_yyxcq")
 text = "Time limit"
 
-[node name="CheckBox9" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="UserInput" type="CheckBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "User limit"
+button_group = ExtResource("6_yyxcq")
+text = "User input"
 
-[node name="SpinBox" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="SetKillLimit" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
-suffix = "lives per player"
+value = 10.0
+rounded = true
+prefix = "Kill limit:"
+suffix = "kills"
 
-[node name="SpinBox2" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
-layout_mode = 2
-suffix = "lives per team"
-
-[node name="SpinBox3" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+[node name="SetTimeLimit" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
+visible = false
 layout_mode = 2
 value = 100.0
 prefix = "Time limit:"
 suffix = "s"
-
-[node name="SpinBox4" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
-layout_mode = 2
-value = 10.0
-prefix = "Kill limit:"
-suffix = "kills"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 layout_direction = 2
@@ -291,6 +307,12 @@ theme_override_constants/margin_right = 20
 layout_mode = 2
 theme_override_constants/separation = 7
 
+[node name="Warning" type="Label" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Please add players to launch the game"
+label_settings = SubResource("LabelSettings_v1uvx")
+
 [node name="AddPlayerButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
 z_index = 5
 layout_mode = 2
@@ -305,7 +327,14 @@ text = "Launch Game"
 layout_mode = 2
 text = "Back"
 
+[connection signal="value_changed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit" to="." method="_on_stages_limit_value_changed"]
+[connection signal="value_changed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/KillsLimit" to="." method="_on_kills_limit_value_changed"]
+[connection signal="value_changed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit" to="." method="_on_stages_win_limit_value_changed"]
 [connection signal="pressed" from="ColorRect/GameSettings/MarginContainer/VBoxContainer/MarginContainer/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="value_changed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer" to="." method="_on_lives_per_player_value_changed"]
+[connection signal="value_changed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerTeam" to="." method="_on_lives_per_team_value_changed"]
+[connection signal="value_changed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/SetKillLimit" to="." method="_on_set_kill_limit_value_changed"]
+[connection signal="value_changed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit" to="." method="_on_set_time_limit_value_changed"]
 [connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/AddPlayerButton" to="." method="_on_add_player_button_pressed"]
