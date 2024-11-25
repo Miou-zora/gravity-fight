@@ -107,15 +107,29 @@ func _on_stage_life_mode_button_pressed(button: Button) -> void:
 	var stage_life_mode = button.name
 	$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer.hide()
 	$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerTeam.hide()
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/KillLimit as BaseButton).set_disabled(false)
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/TimeLimit as BaseButton).set_disabled(false)
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/LastStanding as BaseButton).set_disabled(false)
 
 	match stage_life_mode:
 		"OneLife":
 			game_settings.stage_settings.life_mode = StageSettings.LifeMode.ONE_LIFE
+			if ($ColorRect/StageSettings/MarginContainer/VBoxContainer/KillLimit as BaseButton).button_pressed \
+			or ($ColorRect/StageSettings/MarginContainer/VBoxContainer/TimeLimit as BaseButton).button_pressed :
+				($ColorRect/StageSettings/MarginContainer/VBoxContainer/LastStanding as BaseButton).button_pressed = true
+				_on_stage_end_condition_button_pressed($ColorRect/StageSettings/MarginContainer/VBoxContainer/LastStanding)
+			($ColorRect/StageSettings/MarginContainer/VBoxContainer/KillLimit as BaseButton).set_disabled(true)
+			($ColorRect/StageSettings/MarginContainer/VBoxContainer/TimeLimit as BaseButton).set_disabled(true)
 		"MultipleLives":
 			game_settings.stage_settings.life_mode = StageSettings.LifeMode.MULTIPLE_LIVES
 			$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer.show()
+			_on_lives_per_player_value_changed(game_settings.stage_settings.lives_per_player)
 		"InfiniteLives":
 			game_settings.stage_settings.life_mode = StageSettings.LifeMode.INFINITE_LIVES
+			if ($ColorRect/StageSettings/MarginContainer/VBoxContainer/LastStanding as BaseButton).button_pressed :
+				($ColorRect/StageSettings/MarginContainer/VBoxContainer/KillLimit as BaseButton).button_pressed = true
+				_on_stage_end_condition_button_pressed($ColorRect/StageSettings/MarginContainer/VBoxContainer/KillLimit)
+			($ColorRect/StageSettings/MarginContainer/VBoxContainer/LastStanding as BaseButton).set_disabled(true)
 
 func _on_stage_end_condition_button_pressed(button: Button) -> void:
 	var stage_end_condition = button.name
@@ -149,6 +163,8 @@ func _on_stages_win_limit_value_changed(value: float) -> void:
 
 func _on_lives_per_player_value_changed(value: float) -> void:
 	game_settings.stage_settings.lives_per_player = roundi(value)
+	if !game_settings.stage_settings.life_mode == StageSettings.LifeMode.INFINITE_LIVES:
+		($ColorRect/StageSettings/MarginContainer/VBoxContainer/SetKillLimit as SpinBox).max_value = roundi(value)
 
 
 func _on_lives_per_team_value_changed(value: float) -> void:

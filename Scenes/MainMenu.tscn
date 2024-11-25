@@ -121,20 +121,26 @@ text = "User input"
 [node name="StagesLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 5.0
+rounded = true
 prefix = "Limited to"
 suffix = "stages"
 
 [node name="KillsLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
+min_value = 1.0
 value = 5.0
+rounded = true
 prefix = "Limited to"
 suffix = "kills"
 
 [node name="StagesWinLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 5.0
+rounded = true
 prefix = "Limited to"
 suffix = "wins"
 
@@ -217,13 +223,17 @@ text = "Infinite lives"
 [node name="LivesPerPlayer" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 3.0
+rounded = true
 suffix = "lives per player"
 
 [node name="LivesPerTeam" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 3.0
+rounded = true
 suffix = "lives per team"
 
 [node name="Subtitle3" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
@@ -255,6 +265,7 @@ text = "User input"
 [node name="SetKillLimit" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 10.0
 rounded = true
 prefix = "Kill limit:"
@@ -263,7 +274,11 @@ suffix = "kills"
 [node name="SetTimeLimit" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
-value = 100.0
+min_value = 5.0
+max_value = 42000.0
+step = 5.0
+value = 60.0
+rounded = true
 prefix = "Time limit:"
 suffix = "s"
 
