@@ -107,14 +107,13 @@ func _on_player_kill(killer_id: int, killed_id: int):
 				StageSettings.LifeMode.INFINITE_LIVES:
 					spawn_player(killed_id)
 			match self.stage_settings.stage_end_condition:
-				StageSettings.StageEndCondition.LAST_STANDING:
-					if players_standing_nbr <= 1:
-						for player in self.players:
-							if player.stage_death_nbr < stage_settings.lives_per_player:
-								end_stage(player.player_id)
 				StageSettings.StageEndCondition.KILL_LIMIT:
 					if enemies_killed_nbr >= stage_settings.kill_limit:
 						end_stage(killer_id)
+			if players_standing_nbr <= 1:
+				for player in self.players:
+					if player.stage_death_nbr < stage_settings.lives_per_player:
+						end_stage(player.player_id)
 		StageSettings.GameMode.TEAMS:
 			# TODO
 			return
