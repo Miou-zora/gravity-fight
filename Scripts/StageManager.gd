@@ -41,11 +41,11 @@ func load_stage():
 	return
 
 func spawn_player(player_id: int):
-	var player = player_scene.instantiate()
 	assert(player_id < len(spawn_points), "player_id [%d] is out of spawn_points scope"%player_id)
-	player.position = spawn_points[player_id].position
+	var player = player_scene.instantiate()
+	player.set_deferred("position", spawn_points[player_id].position)
 
-	$Players.add_child(player)
+	$Players.call_deferred("add_child", player)
 	players[player_id].instance = player
 	players[player_id].instance.set_device_id(players[player_id].device_id)
 	players[player_id].instance.set_player_id(players[player_id].player_id)

@@ -63,5 +63,7 @@ func on_stage_end(winned_id: int):
 				load_end_game()
 				return
 	var stage_scene_index := randi_range(0, len(stage_scenes) - 1)
-	get_tree().change_scene_to_file(stage_scenes[stage_scene_index])
+	queue_free()
+	get_tree().change_scene_to_file.bind(stage_scenes[stage_scene_index]).call_deferred()
+
 	return

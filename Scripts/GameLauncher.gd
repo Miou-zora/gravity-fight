@@ -21,6 +21,8 @@ func _ready() -> void:
 	stageEndConditionGroup.connect("pressed", _on_stage_end_condition_button_pressed)
 	stageGameModeGroup.connect("pressed", _on_stage_game_mode_button_pressed)
 	stageLifeModeGroup.connect("pressed", _on_stage_life_mode_button_pressed)
+	for player in GameManager.players:
+		spawn_player(player.device_id, player.player_id)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventJoypadButton:
@@ -37,16 +39,19 @@ func _input(event: InputEvent) -> void:
 
 func add_player_with_device(device: int) -> void:
 	var player = Player.new()
-	player.device_id = device
 
+	player.device_id = device
 	GameManager.add_player(player)
+	spawn_player(device, player.player_id)
+	
+func spawn_player(device: int, player_id: int) -> void:
 	var player_instance = load("res://Prefabs/Player.tscn").instantiate()
+
 	$Players.add_child(player_instance)
 	player_instance.set_device_id(device)
-	player_instance.set_player_id(player.player_id)
+	player_instance.set_player_id(player_id)
 	player_instance.position.x = (int($Players/SpawnPoint.position.x) + 50 * device) % DisplayServer.screen_get_size().x
 	player_instance.position.y = (int($Players/SpawnPoint.position.y) + 50 * device) % DisplayServer.screen_get_size().y
-
 
 func _on_add_player_button_pressed() -> void:
 	GameManager.add_player(Player.new())
@@ -131,28 +136,28 @@ func _on_stage_end_condition_button_pressed(button: Button) -> void:
 
 
 func _on_stages_limit_value_changed(value: float) -> void:
-	game_settings.stages_limit = value
+	game_settings.stages_limit = roundi(value)
 
 
 func _on_kills_limit_value_changed(value: float) -> void:
-	game_settings.kills_limit = value
+	game_settings.kills_limit = roundi(value)
 
 
 func _on_stages_win_limit_value_changed(value: float) -> void:
-	game_settings.stage_wins_limit = value
+	game_settings.stage_wins_limit = roundi(value)
 
 
 func _on_lives_per_player_value_changed(value: float) -> void:
-	game_settings.stage_settings.lives_per_player = value
+	game_settings.stage_settings.lives_per_player = roundi(value)
 
 
 func _on_lives_per_team_value_changed(value: float) -> void:
-	game_settings.stage_settings.lives_per_team = value
+	game_settings.stage_settings.lives_per_team = roundi(value)
 
 
 func _on_set_kill_limit_value_changed(value: float) -> void:
-	game_settings.stage_settings.kill_limit = value
+	game_settings.stage_settings.kill_limit = roundi(value)
 
 
 func _on_set_time_limit_value_changed(value: float) -> void:
-	game_settings.stage_settings.time_limit = value
+	game_settings.stage_settings.time_limit = roundi(value)
