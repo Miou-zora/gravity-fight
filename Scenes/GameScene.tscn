@@ -1,4 +1,4 @@
-[gd_scene load_steps=654 format=3 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=655 format=3 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cyxh4fqtwnpra" path="res://Prefabs/Dash.tscn" id="7_q1xjw"]
 [ext_resource type="Texture2D" uid="uid://dflonjfl2i50v" path="res://Assets/Sprites/earth_spritesheet.png" id="7_u612k"]
 [ext_resource type="PackedScene" uid="uid://dainhknyj804x" path="res://Prefabs/Speedboost.tscn" id="8_xswee"]
+[ext_resource type="PackedScene" uid="uid://1tivqwsjxgt8" path="res://Prefabs/Shield.tscn" id="9_1atv5"]
 [ext_resource type="Texture2D" uid="uid://dpdsi4y3bvon4" path="res://Assets/Sprites/moon_spritesheet.png" id="9_iji05"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4byo2"]
@@ -4598,36 +4599,32 @@ polygon = PackedVector2Array(-3, -10, 1149, -10, 1149, 638, -3, 638, -13, 648, 1
 editor_description = "power ups"
 
 [node name="Dash" parent="Environment/Objects" instance=ExtResource("7_q1xjw")]
-position = Vector2(389, 403)
+position = Vector2(313, 192)
 scale = Vector2(0.15, 0.15)
 
 [node name="Dash2" parent="Environment/Objects" instance=ExtResource("7_q1xjw")]
-position = Vector2(839, 129)
-scale = Vector2(0.15, 0.15)
-
-[node name="Dash3" parent="Environment/Objects" instance=ExtResource("7_q1xjw")]
-position = Vector2(871, 454)
-scale = Vector2(0.15, 0.15)
-
-[node name="Dash4" parent="Environment/Objects" instance=ExtResource("7_q1xjw")]
-position = Vector2(228, 158)
+position = Vector2(218, 451)
 scale = Vector2(0.15, 0.15)
 
 [node name="Speedboost" parent="Environment/Objects" instance=ExtResource("8_xswee")]
-position = Vector2(634, 579)
+position = Vector2(107, 446)
 scale = Vector2(0.4, 0.4)
 
 [node name="Speedboost2" parent="Environment/Objects" instance=ExtResource("8_xswee")]
-position = Vector2(128, 524)
+position = Vector2(310, 140)
 scale = Vector2(0.4, 0.4)
 
-[node name="Speedboost3" parent="Environment/Objects" instance=ExtResource("8_xswee")]
-position = Vector2(1047, 220)
-scale = Vector2(0.4, 0.4)
+[node name="Shield" parent="Environment/Objects" instance=ExtResource("9_1atv5")]
+position = Vector2(305, 247)
+scale = Vector2(0.277857, 0.284697)
 
-[node name="Speedboost4" parent="Environment/Objects" instance=ExtResource("8_xswee")]
-position = Vector2(463, 77)
-scale = Vector2(0.4, 0.4)
+[node name="Shield2" parent="Environment/Objects" instance=ExtResource("9_1atv5")]
+position = Vector2(326, 296)
+scale = Vector2(0.277857, 0.284697)
+
+[node name="Shield3" parent="Environment/Objects" instance=ExtResource("9_1atv5")]
+position = Vector2(270, 300)
+scale = Vector2(0.277857, 0.284697)
 
 [node name="Players" type="Node2D" parent="." groups=["Player"]]
 

@@ -18,7 +18,10 @@ func _on_body_entered(body: Node) -> void:
 
 	if body.name != ShooterName:
 		if "Player" in groups :
-			kill_player.emit(shooter_id, body.player_id)
+			if body.is_shielded:
+				print("Player protégé par un bouclier, aucune action.")
+			else:
+				kill_player.emit(shooter_id, body.player_id)  # Signaler la mort
 		_explode()
 
 func _on_destroy_timer_timeout() -> void:
