@@ -7,6 +7,13 @@ extends CharacterBody2D
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
 
+var PLAYERS_SPRITES = [
+	preload("res://Assets/Sprites/ships/blue.png"),
+	preload("res://Assets/Sprites/ships/brown.png"),
+	preload("res://Assets/Sprites/ships/gray.png"),
+	preload("res://Assets/Sprites/ships/purple.png")
+]
+const PLAYERS_COLORS = [[Vector3(0.0, 0.5, 0.8), Vector3(0.2, 0.8, 2.5)], [Vector3(0.0, 0.2, 0.0), Vector3(1.60, 0.8, 0.2)]]
 const RECOIL_TIME = 0.2
 var is_recoilling = false
 
@@ -50,15 +57,17 @@ func set_device_id(new_device_id: int) -> void:
 
 func set_player_id(new_player_id: int) -> void:
 	self.player_id = new_player_id
-	
-	var pngs = [
-		load("res://Assets/Sprites/ships/blue.png"),
-		load("res://Assets/Sprites/ships/brown.png"),
-		load("res://Assets/Sprites/ships/gray.png"),
-		load("res://Assets/Sprites/ships/purple.png"),
-	]
+
+	var material := self.get_node("Flames").material as Material
+	if material:
+		self.get_node("Flames").material = material.duplicate()
+		material = self.get_node("Flames").material
+		material.set_shader_parameter("RemapValueA", PLAYERS_COLORS[(player_id) % len(PLAYERS_COLORS)][0])
+		material.set_shader_parameter("RemapValueB", PLAYERS_COLORS[(player_id) % len(PLAYERS_COLORS)][1])
+	else:
+		print("Should not append")
 	var sprite = Sprite2D.new()
-	sprite.texture = pngs[player_id % pngs.size()]
+	sprite.texture = PLAYERS_SPRITES[player_id % PLAYERS_SPRITES.size()]
 	sprite.scale = Vector2(1.5, 1.5)
 	add_child(sprite)
 	return

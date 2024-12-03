@@ -10,8 +10,6 @@ var game_settings : GameSettings
 @export var menu_pages: Array[Node]
 var curr_page_index := 0
 
-const playerColors = [[Vector3(0.0, 0.5, 0.8), Vector3(0.2, 0.8, 2.5)], [Vector3(0.0, 0.2, 0.0), Vector3(1.60, 0.8, 0.2)]]
-var player_number = 0
 func _ready() -> void:
 	assert(len(menu_pages) > 0, "No menu pages")
 	assert(gameEndConditionGroup != null, "No game end condition group")
@@ -48,15 +46,6 @@ func add_player_with_device(device: int) -> void:
 	player_instance.set_player_id(player.player_id)
 	player_instance.position.x = (int($Players/SpawnPoint.position.x) + 50 * device) % DisplayServer.screen_get_size().x
 	player_instance.position.y = (int($Players/SpawnPoint.position.y) + 50 * device) % DisplayServer.screen_get_size().y
-	var material := player_instance.get_node("Flames").material as Material
-	if material:
-		player_instance.get_node("Flames").material = material.duplicate()
-		material = player_instance.get_node("Flames").material
-		material.set_shader_parameter("RemapValueA", playerColors[player_number % 2][0])
-		material.set_shader_parameter("RemapValueB", playerColors[player_number % 2][1])
-	else:
-		print("Should not append")
-	player_number += 1
 
 func _on_add_player_button_pressed() -> void:
 	GameManager.add_player(Player.new())

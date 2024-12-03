@@ -13,7 +13,6 @@ var stage_settings : StageSettings
 # Stage state
 var players : Array[Player]
 var players_standing_nbr : int
-const playerColors = [[Vector3(0.0, 0.5, 0.8), Vector3(0.2, 0.8, 2.5)], [Vector3(0.0, 0.2, 0.0), Vector3(1.60, 0.8, 0.2)]]
 
 @onready var max_stage_timer := $MaxStageTimer
 @onready var start_timer := $StartTimer
@@ -50,14 +49,6 @@ func spawn_player(player_id: int):
 	players[player_id].instance = player
 	players[player_id].instance.set_device_id(players[player_id].device_id)
 	players[player_id].instance.set_player_id(players[player_id].player_id)
-	var material := player.get_node("Flames").material as Material
-	if material:
-		player.get_node("Flames").material = material.duplicate()
-		material = player.get_node("Flames").material
-		material.set_shader_parameter("RemapValueA", playerColors[(player_id) % 2][0])
-		material.set_shader_parameter("RemapValueB", playerColors[(player_id) % 2][1])
-	else:
-		print("Should not append")
 	player.connect("shoot", _on_player_shoot)
 	return
 
