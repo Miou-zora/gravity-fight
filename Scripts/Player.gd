@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var bullet_prefab: PackedScene = preload("res://Prefabs/Bullet.tscn")
 @export var device_id: int = 0
 @export var player_id: int = 0
+@export var is_freeze: bool = false
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
 
@@ -15,7 +16,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
+	if is_freeze == false && Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
 		first_shoot()
 
 func first_shoot():
@@ -28,16 +29,18 @@ func first_shoot():
 	is_recoilling = true
 	$RecoilTimer.start();
 
-func _physics_process(delta):
+func _physics_process(delta: float):
+	if not is_freeze:
+		move_player(delta)
+	
+func move_player(delta: float):
 	var acceleration = Vector2.ZERO
 
 	acceleration = Input.get_vector("move_left_%d"%self.device_id, "move_right_%d"%self.device_id, "move_up_%d"%self.device_id, "move_down_%d"%self.device_id)
-
 	acceleration = acceleration.normalized() * speed
 	velocity += acceleration
 	rotation = velocity.angle() + PI / 2
 	velocity -= delta * velocity / 2
-
 	move_and_slide()
 
 func death():

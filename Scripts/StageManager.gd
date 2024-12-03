@@ -21,23 +21,27 @@ func _ready():
 	self.stage_settings = GameManager.game_settings.stage_settings
 	self.players = GameManager.players
 	self.players_standing_nbr = len(self.players)
-	start_timer.connect("timeout", start_stage)
-	start_timer.start(START_TIME)
+	load_stage()
 
 func start_stage():
 	if self.stage_settings.stage_end_condition == StageSettings.StageEndCondition.TIME_LIMIT:
 		max_stage_timer.wait_time = self.stage_settings.time_limit
-		$GUI._on_start_stage(stage_settings.time_limit, $GUI.TimeType.TIME_LIMIT)
+		$GUI._on_start_stage(self.stage_settings.time_limit, $GUI.TimeType.TIME_LIMIT)
 		max_stage_timer.connect("timeout", end_stage_by_kills)
 		max_stage_timer.start()
 	else:
 		$GUI._on_start_stage(0, $GUI.TimeType.TIME_ELAPSED)
-	load_stage()
+	for player in players:
+		player.instance.is_freeze = false;
 	print("stage started")
 
 func load_stage():
+	$GUI._on_start(START_TIME)
+	start_timer.connect("timeout", start_stage)
+	start_timer.start(START_TIME)
 	for player in players:
 		spawn_player(player.player_id)
+		player.instance.is_freeze = true
 	return
 
 func spawn_player(player_id: int):
