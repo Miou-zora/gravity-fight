@@ -4,11 +4,15 @@ extends CharacterBody2D
 @export var shield_texture: Texture2D = preload("res://Assets/Sprites/items/shield.png")
 @export var device_id: int = 0
 @export var player_id: int = 0
-@export var speed = 10
+@export var speed: int = 10
 @export var max_health: int = 50
+@export var crit_rate: int = 60
+@export var crit_damage: int = 2
 var health: int = max_health
-var dash_distance = 200
-var base_speed = 10
+var dash_distance: int = 200
+var base_speed: int = 10
+var base_crit_rate: int = 10
+var base_crit_damage: int = 2
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
 signal kill_player(shooter_id: int, killed_id: int)
@@ -37,6 +41,7 @@ func first_shoot():
 		return
 	if is_recoilling == true:
 		return
+	
 	shoot.emit(bullet_prefab, rotation, position, player_id)
 	is_recoilling = true
 	$RecoilTimer.start();
@@ -57,6 +62,14 @@ func take_damage(amount: int) -> void:
 	if is_shielded:
 		print("Shield active: damage ignored!")
 		return
+	if is_crit():
+		print("Critique !")
+		print(amount)
+		amount *= crit_damage
+		print(amount)
+		print("Coup critique inflige %d dégâts !" % amount)
+	else:
+		print("Inflige %d dégâts." % amount)
 	health -= amount
 	print("Player %d a pris %d dégâts. PV restants : %d" % [player_id, amount, health])
 
@@ -92,6 +105,25 @@ func apply_speedboost():
 	speed *= 1.5
 	await get_tree().create_timer(5).timeout
 	speed = base_speed
+
+func is_crit() -> bool:
+	return randf() * 100 < crit_rate
+	
+func crit_rateboost():
+	print("crit rate 1: ", crit_rate)
+	crit_rate += 20
+	print("crit rate 2: ", crit_rate)
+	await get_tree().create_timer(5).timeout
+	crit_rate = base_crit_rate
+	print("crit rate 3: ", crit_rate)
+
+func crit_damageboost():
+	print("crit damage 1: ", crit_damage)
+	crit_damage += 1
+	print("crit damage 2: ", crit_damage)
+	await get_tree().create_timer(5).timeout
+	crit_damage = base_crit_damage
+	print("crit damage 3: ", crit_damage)
 	
 func apply_dash():
 	var dash_distance = 150 
@@ -119,7 +151,6 @@ func apply_shield():
 		
 func heal():
 	health += 10
-	print("vie du perso:", health)
 
 func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false
@@ -136,4 +167,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		area.get_parent().queue_free()
 	elif area.is_in_group("heal"):
 		heal()
+		area.get_parent().queue_free()
+	elif area.is_in_group("crit_rate"):
+		crit_rateboost()
+		area.get_parent().queue_free()
+	elif area.is_in_group("crit_damage"):
+		crit_damageboost()
 		area.get_parent().queue_free()

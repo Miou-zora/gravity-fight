@@ -1,4 +1,4 @@
-[gd_scene load_steps=656 format=3 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=657 format=3 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://1tivqwsjxgt8" path="res://Prefabs/Shield.tscn" id="9_1atv5"]
 [ext_resource type="Texture2D" uid="uid://dpdsi4y3bvon4" path="res://Assets/Sprites/moon_spritesheet.png" id="9_iji05"]
 [ext_resource type="PackedScene" uid="uid://djsyd266h2urr" path="res://Prefabs/Heal.tscn" id="10_w842n"]
+[ext_resource type="PackedScene" uid="uid://8bbugctckks5" path="res://Prefabs/CritRate.tscn" id="11_rmjov"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4byo2"]
 
@@ -4626,6 +4627,10 @@ scale = Vector2(0.277857, 0.284697)
 [node name="Heal" parent="Environment/Objects" instance=ExtResource("10_w842n")]
 position = Vector2(272, 298)
 scale = Vector2(0.386447, 0.404881)
+
+[node name="CritRate" parent="Environment/Objects" instance=ExtResource("11_rmjov")]
+position = Vector2(216, 297)
+scale = Vector2(0.4, 0.4)
 
 [node name="Players" type="Node2D" parent="." groups=["Player"]]
 
