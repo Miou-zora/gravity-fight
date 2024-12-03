@@ -41,11 +41,11 @@ func load_stage():
 	return
 
 func spawn_player(player_id: int):
-	var player = player_scene.instantiate()
 	assert(player_id < len(spawn_points), "player_id [%d] is out of spawn_points scope"%player_id)
-	player.position = spawn_points[player_id].position
+	var player = player_scene.instantiate()
+	player.set_deferred("position", spawn_points[player_id].position)
 
-	$Players.add_child(player)
+	$Players.call_deferred("add_child", player)
 	players[player_id].instance = player
 	players[player_id].instance.set_device_id(players[player_id].device_id)
 	players[player_id].instance.set_player_id(players[player_id].player_id)
@@ -107,14 +107,13 @@ func _on_player_kill(killer_id: int, killed_id: int):
 				StageSettings.LifeMode.INFINITE_LIVES:
 					spawn_player(killed_id)
 			match self.stage_settings.stage_end_condition:
-				StageSettings.StageEndCondition.LAST_STANDING:
-					if players_standing_nbr <= 1:
-						for player in self.players:
-							if player.stage_death_nbr < stage_settings.lives_per_player:
-								end_stage(player.player_id)
 				StageSettings.StageEndCondition.KILL_LIMIT:
 					if enemies_killed_nbr >= stage_settings.kill_limit:
 						end_stage(killer_id)
+			if players_standing_nbr <= 1:
+				for player in self.players:
+					if player.stage_death_nbr < stage_settings.lives_per_player:
+						end_stage(player.player_id)
 		StageSettings.GameMode.TEAMS:
 			# TODO
 			return

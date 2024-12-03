@@ -14,7 +14,7 @@ func _ready() -> void:
 	$RecoilTimer.wait_time = RECOIL_TIME
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
 		first_shoot()
 
