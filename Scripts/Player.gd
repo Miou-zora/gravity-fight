@@ -1,14 +1,17 @@
 extends CharacterBody2D
 
-@export var speed = 10
 @export var bullet_prefab: PackedScene = preload("res://Prefabs/Bullet.tscn")
+@export var shield_texture: Texture2D = preload("res://Assets/Sprites/items/shield.png")
 @export var device_id: int = 0
 @export var player_id: int = 0
-@export var shield_texture: Texture2D = preload("res://Assets/Sprites/items/shield.png")
+@export var speed = 10
+@export var max_health: int = 50
+var health: int = max_health
 var dash_distance = 200
 var base_speed = 10
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
+signal kill_player(shooter_id: int, killed_id: int)
 
 const RECOIL_TIME = 0.2
 var is_recoilling = false
@@ -49,14 +52,22 @@ func _physics_process(delta):
 	velocity -= delta * velocity / 2
 
 	move_and_slide()
+	
+func take_damage(amount: int) -> void:
+	if is_shielded:
+		print("Shield active: damage ignored!")
+		return
+	health -= amount
+	print("Player %d a pris %d dégâts. PV restants : %d" % [player_id, amount, health])
+
+	if health <= 0:
+		kill_player.emit(device_id, player_id)
+		death()
 
 func death():
-	if is_shielded:
-		print("Shield active: missile ignored!")
-		return
-	else:
-		print("player %d died"%self.device_id)
-		self.queue_free()
+	print("player %d died"%self.device_id)
+	emit_signal("player_died", player_id)
+	self.queue_free()
 
 func set_device_id(new_device_id: int) -> void:
 	self.device_id = new_device_id
@@ -105,6 +116,10 @@ func apply_shield():
 	print("Shield désactivé : le joueur peut maintenant prendre des dégâts.")
 	if shield_sprite:
 		shield_sprite.visible = false
+		
+func heal():
+	health += 10
+	print("vie du perso:", health)
 
 func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false
@@ -118,4 +133,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		area.get_parent().queue_free()
 	elif area.is_in_group("shield"):
 		apply_shield()
+		area.get_parent().queue_free()
+	elif area.is_in_group("heal"):
+		heal()
 		area.get_parent().queue_free()
