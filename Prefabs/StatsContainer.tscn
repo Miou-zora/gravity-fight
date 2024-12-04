@@ -1,0 +1,66 @@
+[gd_scene load_steps=4 format=3 uid="uid://8hxuttsaivt"]
+
+[ext_resource type="Script" path="res://Scripts/StatsContainerManager.gd" id="1_grrqf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_sqhb7"]
+font_size = 30
+font_color = Color(1, 1, 1, 0.843)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8y6cn"]
+font_size = 19
+font_color = Color(1, 1, 1, 0.757)
+
+[node name="StatsContainer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_grrqf")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerStats" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Player x Stats"
+label_settings = SubResource("LabelSettings_sqhb7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerScore" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Player win nbr"
+label_settings = SubResource("LabelSettings_8y6cn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerKills" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Player kills"
+label_settings = SubResource("LabelSettings_8y6cn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerDeaths" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Player deaths"
+label_settings = SubResource("LabelSettings_8y6cn")
+horizontal_alignment = 1
+vertical_alignment = 1

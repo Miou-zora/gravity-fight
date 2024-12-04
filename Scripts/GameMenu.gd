@@ -17,12 +17,14 @@ func _on_start(start_time: int):
 	$TimeLabel.hide()
 
 func _on_start_stage(start_time: int, new_time_type: TimeType) -> void:
+	stopwatch.stop()
 	is_stage_started = true
 	time = start_time
 	self.time_type = new_time_type
 	$StartTimeLabel.hide()
 	update_timer_label($TimeLabel, time)
 	$TimeLabel.show()
+	stopwatch.start(1)
 
 func _on_go_to_main_menu_pressed() -> void:
 	GameManager.load_main_menu()
