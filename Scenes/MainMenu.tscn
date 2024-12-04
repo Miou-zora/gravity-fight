@@ -121,20 +121,26 @@ text = "User input"
 [node name="StagesLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 5.0
+rounded = true
 prefix = "Limited to"
 suffix = "stages"
 
 [node name="KillsLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 layout_mode = 2
+min_value = 1.0
 value = 5.0
+rounded = true
 prefix = "Limited to"
 suffix = "kills"
 
 [node name="StagesWinLimit" type="SpinBox" parent="ColorRect/GameSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 5.0
+rounded = true
 prefix = "Limited to"
 suffix = "wins"
 
@@ -217,13 +223,17 @@ text = "Infinite lives"
 [node name="LivesPerPlayer" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 3.0
+rounded = true
 suffix = "lives per player"
 
 [node name="LivesPerTeam" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 3.0
+rounded = true
 suffix = "lives per team"
 
 [node name="Subtitle3" type="Label" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
@@ -255,6 +265,7 @@ text = "User input"
 [node name="SetKillLimit" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
+min_value = 1.0
 value = 10.0
 rounded = true
 prefix = "Kill limit:"
@@ -263,7 +274,11 @@ suffix = "kills"
 [node name="SetTimeLimit" type="SpinBox" parent="ColorRect/StageSettings/MarginContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
-value = 100.0
+min_value = 5.0
+max_value = 42000.0
+step = 5.0
+value = 60.0
+rounded = true
 prefix = "Time limit:"
 suffix = "s"
 
@@ -313,11 +328,6 @@ layout_mode = 2
 text = "Please add players to launch the game"
 label_settings = SubResource("LabelSettings_v1uvx")
 
-[node name="AddPlayerButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
-z_index = 5
-layout_mode = 2
-text = "Add Player"
-
 [node name="LaunchGameButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
 z_index = 5
 layout_mode = 2
@@ -342,6 +352,5 @@ position = Vector2(176, 366)
 [connection signal="value_changed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit" to="." method="_on_set_time_limit_value_changed"]
 [connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
-[connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/AddPlayerButton" to="." method="_on_add_player_button_pressed"]
 [connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/LaunchGameButton" to="." method="_on_launch_game_button_pressed"]
 [connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
