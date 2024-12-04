@@ -1,8 +1,10 @@
-[gd_scene load_steps=652 format=3 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=654 format=3 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
+[ext_resource type="Script" path="res://Scripts/CameraControl.gd" id="2_uq1sx"]
 [ext_resource type="PackedScene" uid="uid://bvrv4a771xj54" path="res://Prefabs/GameGui.tscn" id="3_p2mm4"]
+[ext_resource type="PackedScene" uid="uid://cuwv7das5dted" path="res://Prefabs/AsteroidsRing.tscn" id="4_5jgqb"]
 [ext_resource type="Texture2D" uid="uid://duhu7k8uornn1" path="res://Assets/Sprites/sun_spritesheet.png" id="5_cwyoa"]
 [ext_resource type="Texture2D" uid="uid://cexayneagtwmr" path="res://Assets/Sprites/Space Background.png" id="6_mjefv"]
 [ext_resource type="Texture2D" uid="uid://dflonjfl2i50v" path="res://Assets/Sprites/earth_spritesheet.png" id="7_u612k"]
@@ -4518,6 +4520,10 @@ animations = [{
 script = ExtResource("1_2j47t")
 spawn_points = [NodePath("Players/SpawnPoint"), NodePath("Players/SpawnPoint2"), NodePath("Players/SpawnPoint3"), NodePath("Players/SpawnPoint4")]
 
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(576, 324)
+script = ExtResource("2_uq1sx")
+
 [node name="MaxStageTimer" type="Timer" parent="."]
 one_shot = true
 
@@ -4528,11 +4534,16 @@ autostart = true
 
 [node name="Environment" type="Node" parent="."]
 
-[node name="SpaceBackground" type="Sprite2D" parent="Environment"]
+[node name="AsteroidsRing" parent="Environment" instance=ExtResource("4_5jgqb")]
+position = Vector2(600, 300)
+
+[node name="Background" type="Node" parent="Environment"]
+
+[node name="SpaceBackground" type="Sprite2D" parent="Environment/Background"]
 modulate = Color(0.166377, 0.489454, 0.501223, 1)
 z_index = -2
-position = Vector2(750, 750)
-scale = Vector2(0.5, 0.5)
+position = Vector2(624, 370)
+scale = Vector2(0.75, 0.75)
 texture = ExtResource("6_mjefv")
 
 [node name="Map" type="Node" parent="Environment"]
@@ -4586,16 +4597,10 @@ scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_umuce")
 autoplay = "default"
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Map"]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Environment/Map/StaticBody2D"]
-position = Vector2(3, 10)
-polygon = PackedVector2Array(-3, -10, 1149, -10, 1149, 638, -3, 638, -13, 648, 1159, 648, 1159, -20, 858, -20, -13, -20, -13, 648, -3, 638)
-
 [node name="Objects" type="Node" parent="Environment"]
 editor_description = "power ups"
 
-[node name="Players" type="Node2D" parent="." groups=["Player"]]
+[node name="Players" type="Node2D" parent="."]
 
 [node name="SpawnPoint" type="Marker2D" parent="Players"]
 position = Vector2(204, 185)
