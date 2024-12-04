@@ -29,13 +29,14 @@ one_shot = true
 shape = SubResource("CircleShape2D_46ksv")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 1
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("2_20fqt")
 
 [node name="Flames" type="Sprite2D" parent="."]
 material = SubResource("ShaderMaterial_s4dk5")
-position = Vector2(-8.34465e-07, 20.59)
-scale = Vector2(28, 20.82)
+position = Vector2(-7.10543e-15, 16)
+scale = Vector2(20, 13.91)
 texture = SubResource("GradientTexture2D_x2cxu")
 
 [connection signal="timeout" from="RecoilTimer" to="." method="_on_recoil_timer_timeout"]
