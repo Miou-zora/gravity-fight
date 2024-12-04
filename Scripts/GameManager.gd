@@ -11,6 +11,7 @@ var game_settings : GameSettings
 # Game State
 var curr_stage_nbr := 0
 var players : Array[Player]
+var game_winner: Player = null
 
 # Functions
 func _ready():
@@ -45,21 +46,32 @@ func has_device(device_id: int) -> bool:
 			return true
 	return false
 
+func get_biggest_winner() -> Player:
+	var biggest_winner := players[0]
+
+	for player in players:
+		if player.game_stage_wins_nbr > biggest_winner.game_stage_wins_nbr:
+			biggest_winner = player
+	return biggest_winner
+
 # Events
-func on_stage_end(winned_id: int):
+func on_stage_end(winner_id: int):
 	curr_stage_nbr += 1
 	match game_settings.game_end_condition:
 		game_settings.GameEndCondition.FIXED_STAGES_NUMBER:
 			if curr_stage_nbr >= game_settings.stages_limit:
+				game_winner = get_biggest_winner()
 				load_end_game()
 				return
 		game_settings.GameEndCondition.KILL_NUMBER:
 			for player in players:
 				if player.game_enemies_killed_nbr >= game_settings.kills_limit:
+					game_winner = player
 					load_end_game()
 					return
 		game_settings.GameEndCondition.STAGE_WIN_NUMBER:
-			if players[winned_id].game_stage_wins_nbr >= game_settings.stage_wins_limit:
+			if players[winner_id].game_stage_wins_nbr >= game_settings.stage_wins_limit:
+				game_winner = players[winner_id]
 				load_end_game()
 				return
 	var stage_scene_index := randi_range(0, len(stage_scenes) - 1)
