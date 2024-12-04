@@ -17,6 +17,8 @@ func _ready() -> void:
 	assert(stageGameModeGroup != null, "No stage game mode group")
 	assert(stageLifeModeGroup != null, "No stage life mode group")
 	game_settings = GameSettings.new()
+	update_gui_game_settings(game_settings)
+	update_gui_stage_settings(game_settings.stage_settings)
 	gameEndConditionGroup.connect("pressed", _on_game_end_condition_button_pressed)
 	stageEndConditionGroup.connect("pressed", _on_stage_end_condition_button_pressed)
 	stageGameModeGroup.connect("pressed", _on_stage_game_mode_button_pressed)
@@ -43,7 +45,7 @@ func add_player_with_device(device: int) -> void:
 	player.device_id = device
 	GameManager.add_player(player)
 	spawn_player(device, player.player_id)
-	
+
 func spawn_player(device: int, player_id: int) -> void:
 	var player_instance = load("res://Prefabs/Player.tscn").instantiate()
 
@@ -53,15 +55,48 @@ func spawn_player(device: int, player_id: int) -> void:
 	player_instance.position.x = (int($Players/SpawnPoint.position.x) + 50 * device) % DisplayServer.screen_get_size().x
 	player_instance.position.y = (int($Players/SpawnPoint.position.y) + 50 * device) % DisplayServer.screen_get_size().y
 
-func _on_add_player_button_pressed() -> void:
-	GameManager.add_player(Player.new())
-
 func _on_launch_game_button_pressed() -> void:
 	if (len(GameManager.players) < 2):
 		$ColorRect/Launcher/MarginContainer/VBoxContainer/Warning.show()
 		return
 	$ColorRect/Launcher/MarginContainer/VBoxContainer/Warning.hide()
 	GameManager.launch_game(game_settings)
+
+func update_gui_game_settings(game_settings: GameSettings):
+	var game_end_condition: String = game_settings.GameEndCondition.keys()[game_settings.game_end_condition].to_pascal_case()
+	var game_end_condition_button: CheckBox = $ColorRect/GameSettings/MarginContainer/VBoxContainer.get_node(game_end_condition)
+	assert(game_end_condition_button != null, "game_end_condition_button is null")
+	game_end_condition_button.set_pressed(true)
+	update_game_end_condition(game_end_condition)
+
+	($ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit as SpinBox).set_value_no_signal(game_settings.stages_limit)
+	($ColorRect/GameSettings/MarginContainer/VBoxContainer/KillsLimit as SpinBox).set_value_no_signal(game_settings.kills_limit)
+	($ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit as SpinBox).set_value_no_signal(game_settings.stage_wins_limit)
+
+func update_gui_stage_settings(stage_settings: StageSettings):
+	var stage_life_mode: String = stage_settings.LifeMode.keys()[stage_settings.life_mode].to_pascal_case()
+	var stage_life_mode_button: CheckBox = $ColorRect/StageSettings/MarginContainer/VBoxContainer.get_node(stage_life_mode)
+	assert(stage_life_mode_button != null, "stage_life_mode_button is null")
+	stage_life_mode_button.set_pressed(true)
+	update_stage_life_mode(stage_life_mode)
+
+	var stage_end_condition: String = stage_settings.StageEndCondition.keys()[stage_settings.stage_end_condition].to_pascal_case()
+	var stage_end_condition_button: CheckBox = $ColorRect/StageSettings/MarginContainer/VBoxContainer.get_node(stage_end_condition)
+	assert(stage_end_condition_button != null, "stage_end_condition_button is null")
+	stage_end_condition_button.set_pressed(true)
+	update_stage_end_condition(stage_end_condition)
+
+	var stage_game_mode: String = stage_settings.GameMode.keys()[stage_settings.game_mode].to_pascal_case()
+	var stage_game_mode_button: CheckBox = $ColorRect/StageSettings/MarginContainer/VBoxContainer.get_node(stage_game_mode)
+	assert(stage_game_mode_button != null, "stage_game_mode_button is null")
+	stage_game_mode_button.set_pressed(true)
+	update_stage_game_mode(stage_game_mode)
+
+	_on_lives_per_player_value_changed(stage_settings.lives_per_player)
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer as SpinBox).set_value_no_signal(stage_settings.lives_per_player)
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerTeam as SpinBox).set_value_no_signal(stage_settings.lives_per_team)
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/SetKillLimit as SpinBox).set_value_no_signal(stage_settings.kill_limit)
+	($ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit as SpinBox).set_value_no_signal(stage_settings.time_limit)
 
 func _on_next_button_pressed() -> void:
 	assert(curr_page_index < len(menu_pages) - 1, "No next page")
@@ -77,6 +112,9 @@ func _on_back_button_pressed() -> void:
 
 func _on_game_end_condition_button_pressed(button: Button) -> void:
 	var game_end_condition = button.name
+	update_game_end_condition(button.name)
+
+func update_game_end_condition(game_end_condition: String) -> void:
 	$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit.hide()
 	$ColorRect/GameSettings/MarginContainer/VBoxContainer/KillsLimit.hide()
 	$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit.hide()
@@ -89,14 +127,16 @@ func _on_game_end_condition_button_pressed(button: Button) -> void:
 			game_settings.game_end_condition = GameSettings.GameEndCondition.STAGE_WIN_NUMBER
 			$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesWinLimit.show()
 		"FixedStageNumber":
-			game_settings.game_end_condition = GameSettings.GameEndCondition.FIXED_STAGES
+			game_settings.game_end_condition = GameSettings.GameEndCondition.FIXED_STAGES_NUMBER
 			$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit.show()
 		"UserInput":
 			game_settings.game_end_condition = GameSettings.GameEndCondition.USER_INPUT
 
 func _on_stage_game_mode_button_pressed(button: Button) -> void:
 	var stage_game_mode = button.name
+	update_stage_life_mode(stage_game_mode)
 
+func update_stage_game_mode(stage_game_mode: String) -> void:
 	match stage_game_mode:
 		"FreeForAll":
 			game_settings.stage_settings.game_mode = StageSettings.GameMode.FREE_FOR_ALL
@@ -105,6 +145,9 @@ func _on_stage_game_mode_button_pressed(button: Button) -> void:
 
 func _on_stage_life_mode_button_pressed(button: Button) -> void:
 	var stage_life_mode = button.name
+	update_stage_life_mode(stage_life_mode)
+
+func update_stage_life_mode(stage_life_mode: String) -> void:
 	$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerPlayer.hide()
 	$ColorRect/StageSettings/MarginContainer/VBoxContainer/LivesPerTeam.hide()
 	($ColorRect/StageSettings/MarginContainer/VBoxContainer/KillLimit as BaseButton).set_disabled(false)
@@ -133,6 +176,9 @@ func _on_stage_life_mode_button_pressed(button: Button) -> void:
 
 func _on_stage_end_condition_button_pressed(button: Button) -> void:
 	var stage_end_condition = button.name
+	update_stage_end_condition(stage_end_condition)
+
+func update_stage_end_condition(stage_end_condition: String) -> void:
 	$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetKillLimit.hide()
 	$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit.hide()
 
@@ -147,7 +193,6 @@ func _on_stage_end_condition_button_pressed(button: Button) -> void:
 			$ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit.show()
 		"UserInput":
 			game_settings.stage_settings.stage_end_condition = StageSettings.StageEndCondition.USER_INPUT
-
 
 func _on_stages_limit_value_changed(value: float) -> void:
 	game_settings.stages_limit = roundi(value)

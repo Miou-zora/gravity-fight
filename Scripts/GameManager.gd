@@ -49,7 +49,7 @@ func has_device(device_id: int) -> bool:
 func on_stage_end(winned_id: int):
 	curr_stage_nbr += 1
 	match game_settings.game_end_condition:
-		game_settings.GameEndCondition.FIXED_STAGES:
+		game_settings.GameEndCondition.FIXED_STAGES_NUMBER:
 			if curr_stage_nbr >= game_settings.stages_limit:
 				load_end_game()
 				return
@@ -63,7 +63,5 @@ func on_stage_end(winned_id: int):
 				load_end_game()
 				return
 	var stage_scene_index := randi_range(0, len(stage_scenes) - 1)
-	queue_free()
 	get_tree().change_scene_to_file.bind(stage_scenes[stage_scene_index]).call_deferred()
-
 	return

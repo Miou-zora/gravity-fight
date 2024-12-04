@@ -328,11 +328,6 @@ layout_mode = 2
 text = "Please add players to launch the game"
 label_settings = SubResource("LabelSettings_v1uvx")
 
-[node name="AddPlayerButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
-z_index = 5
-layout_mode = 2
-text = "Add Player"
-
 [node name="LaunchGameButton" type="Button" parent="ColorRect/Launcher/MarginContainer/VBoxContainer"]
 z_index = 5
 layout_mode = 2
@@ -357,6 +352,5 @@ position = Vector2(176, 366)
 [connection signal="value_changed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/SetTimeLimit" to="." method="_on_set_time_limit_value_changed"]
 [connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="ColorRect/StageSettings/MarginContainer/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_button_pressed"]
-[connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/AddPlayerButton" to="." method="_on_add_player_button_pressed"]
 [connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/LaunchGameButton" to="." method="_on_launch_game_button_pressed"]
 [connection signal="pressed" from="ColorRect/Launcher/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
