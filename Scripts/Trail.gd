@@ -17,5 +17,5 @@ func _process(delta: float) -> void:
 	points = curve.get_baked_points()
 
 static func create() -> Trail:
-	var scn = preload("res://trail.tscn")
+	var scn = preload("res://Prefabs/Trail.tscn")
 	return scn.instantiate()
