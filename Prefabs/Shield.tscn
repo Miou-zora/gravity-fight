@@ -12,7 +12,7 @@ position = Vector2(0, 1)
 scale = Vector2(1.071, 1)
 texture = ExtResource("1_jn7va")
 
-[node name="Pickable_area" type="Area2D" parent="." groups=["shield"]]
+[node name="Pickable_area" type="Area2D" parent="." groups=["item", "shield"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area" groups=["shield"]]
 position = Vector2(-1, -1)

@@ -11,6 +11,8 @@ extends CharacterBody2D
 @export var crit_rate: int = 60
 @export var crit_damage: int = 2
 
+var stored_item: String = ""
+
 var health: int = max_health
 var dash_distance: int = 200
 var base_speed: int = 10
@@ -42,12 +44,14 @@ func _ready() -> void:
 	add_child(shield_sprite)
 
 func _process(_delta: float) -> void:
-	if is_freeze == false && Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
-		first_shoot()
+	if is_freeze == false:
+		if Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
+			first_shoot()
+		if Input.is_action_just_pressed("use_item_%d" % device_id):
+			use_stored_item()
 
 func first_shoot():
 	if bullet_prefab == null:
-		print("No bullet prefab assigned ;-;")
 		return
 	if is_recoilling == true:
 		return
@@ -72,25 +76,16 @@ func move_player(delta: float):
 	
 func take_damage(amount: int) -> void:
 	if is_shielded:
-		print("Shield active: damage ignored!")
 		return
 	if is_crit():
-		print("Critique !")
-		print(amount)
 		amount *= crit_damage
-		print(amount)
-		print("Coup critique inflige %d dégâts !" % amount)
-	else:
-		print("Inflige %d dégâts." % amount)
 	health -= amount
-	print("Player %d a pris %d dégâts. PV restants : %d" % [player_id, amount, health])
 
 	if health <= 0:
 		kill_player.emit(device_id, player_id)
 		death()
 
 func death():
-	print("player %d died"%self.device_id)
 	emit_signal("player_died", player_id)
 	self.queue_free()
 
@@ -124,45 +119,30 @@ func is_crit() -> bool:
 	return randf() * 100 < crit_rate
 	
 func crit_rateboost():
-	print("crit rate 1: ", crit_rate)
 	crit_rate += 20
-	print("crit rate 2: ", crit_rate)
 	await get_tree().create_timer(5).timeout
 	crit_rate = base_crit_rate
-	print("crit rate 3: ", crit_rate)
 
 func crit_damageboost():
-	print("crit damage 1: ", crit_damage)
 	crit_damage += 1
-	print("crit damage 2: ", crit_damage)
 	await get_tree().create_timer(5).timeout
 	crit_damage = base_crit_damage
-	print("crit damage 3: ", crit_damage)
 	
 func apply_dash():
 	var dash_distance = 150 
 	if velocity.length() > 0:
 		position += velocity.normalized() * dash_distance
-		print("Dash effectué dans la direction :", velocity.normalized())
-	else:
-		print("Aucune direction valide pour le dash (joueur immobile)")
 		
 func apply_shield():
 	is_shielded = true
-	
 	var shield_sprite = $ShieldSprite
 	if shield_sprite:
 		shield_sprite.visible = true
-	else:
-		print("Erreur : ShieldSprite introuvable !")
-	
-	print("Shield activé : le joueur est temporairement invincible.")
-	await get_tree().create_timer(15).timeout
+	await get_tree().create_timer(7).timeout
 	is_shielded = false
-	print("Shield désactivé : le joueur peut maintenant prendre des dégâts.")
 	if shield_sprite:
 		shield_sprite.visible = false
-		
+
 func heal():
 	health += 10
 
@@ -170,21 +150,31 @@ func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("dash"):
+	if stored_item == "" and area.is_in_group("item"):
+		stored_item = area.get_parent().name # Stocke le nom de l'objet
+		print("Objet ramassé :", stored_item)
+		area.get_parent().queue_free()
+
+func use_stored_item() -> void:
+	if stored_item == "":
+		print("Aucun objet à utiliser.")
+		return
+	
+	if stored_item.find("Dash") != -1:
 		apply_dash()
-		area.get_parent().queue_free()
-	elif area.is_in_group("speedboost"):
+	elif stored_item.find("SpeedBoost") != -1:
 		apply_speedboost()
-		area.get_parent().queue_free()
-	elif area.is_in_group("shield"):
+	elif stored_item.find("Shield") != -1:
 		apply_shield()
-		area.get_parent().queue_free()
-	elif area.is_in_group("heal"):
+	elif stored_item.find("Heal") != -1:
 		heal()
-		area.get_parent().queue_free()
-	elif area.is_in_group("crit_rate"):
+	elif stored_item.find("CritRate") != -1:
 		crit_rateboost()
-		area.get_parent().queue_free()
-	elif area.is_in_group("crit_damage"):
+	elif stored_item.find("CritDamage") != -1:
 		crit_damageboost()
-		area.get_parent().queue_free()
+	else:
+		print("Objet inconnu :", stored_item)
+		return
+	
+	print("Objet utilisé :", stored_item)
+	stored_item = ""

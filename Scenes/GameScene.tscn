@@ -1,10 +1,10 @@
-[gd_scene load_steps=657 format=3 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=659 format=3 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
 [ext_resource type="Script" path="res://Scripts/CameraControl.gd" id="2_uq1sx"]
 [ext_resource type="PackedScene" uid="uid://bvrv4a771xj54" path="res://Prefabs/GameGui.tscn" id="3_p2mm4"]
-[ext_resource type="PackedScene" uid="uid://cuwv7das5dted" path="res://Prefabs/AsteroidsRing.tscn" id="4_5jgqb"]
+[ext_resource type="PackedScene" path="res://Prefabs/AsteroidsRing.tscn" id="4_5jgqb"]
 [ext_resource type="Texture2D" uid="uid://duhu7k8uornn1" path="res://Assets/Sprites/sun_spritesheet.png" id="5_cwyoa"]
 [ext_resource type="Texture2D" uid="uid://cexayneagtwmr" path="res://Assets/Sprites/Space Background.png" id="6_mjefv"]
 [ext_resource type="PackedScene" uid="uid://cyxh4fqtwnpra" path="res://Prefabs/Dash.tscn" id="7_q1xjw"]
