@@ -13,14 +13,16 @@ func _ready() -> void:
 	max_contacts_reported = 1
 
 func _explode(body: Node):
+  var cam = get_viewport().get_camera_2d()
+	cam.apply_shake()
+  
 	var explosion = explosionPrefab.instantiate() as GPUParticles2D
-	
 	explosion.rotation = body.global_position.angle_to_point(self.global_position)
-
 	get_parent().add_child(explosion)
 	explosion.position = self.position
 	explosion.restart()
 	
+
 	queue_free()
 
 func _on_body_entered(body: Node) -> void:
