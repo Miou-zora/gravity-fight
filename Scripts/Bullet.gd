@@ -4,6 +4,7 @@ var ShooterName: String
 var shooter_id: int
 
 @onready var explosionPrefab = preload("res://Prefabs/ExplodeParticle.tscn")
+var trail: Trail
 
 signal kill_player(shooter_id: int, killed_id: int)
 
@@ -11,6 +12,7 @@ signal kill_player(shooter_id: int, killed_id: int)
 func _ready() -> void:
 	contact_monitor = true
 	max_contacts_reported = 1
+	make_trail()
 
 func _explode(body: Node):
   var cam = get_viewport().get_camera_2d()
@@ -35,3 +37,8 @@ func _on_body_entered(body: Node) -> void:
 
 func _on_destroy_timer_timeout() -> void:
 	queue_free()
+
+func make_trail() -> void:
+	trail = Trail.create()
+	add_child(trail)
+	
