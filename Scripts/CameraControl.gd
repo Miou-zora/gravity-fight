@@ -4,8 +4,21 @@ var zoom_factor: float = 600.0
 var max_zoom: float = 2.0
 var min_zoom: float = 0.1
 
+@export var randomStrength: float = 3.0
+@export var shakeFade: float = 5.0
+
+var rng = RandomNumberGenerator.new()
+var shake_strength: float = 0.0
+
 func _ready() -> void:
 	pass
+
+	
+func randomOffset() -> Vector2:
+	return Vector2(rng.randf_range(-shake_strength, shake_strength), rng.randf_range(-shake_strength, shake_strength))
+
+func apply_shake():
+	shake_strength = randomStrength
 
 func _process(delta: float) -> void:
 	var players = get_tree().get_nodes_in_group("Player")
@@ -15,6 +28,10 @@ func _process(delta: float) -> void:
 		return
 	
 	moving(players)
+	if shake_strength > 0:
+		shake_strength = lerpf(shake_strength, 0, shakeFade * delta)
+		offset = randomOffset()
+
 	zooming(players)
 
 func zooming(players: Array) -> void:

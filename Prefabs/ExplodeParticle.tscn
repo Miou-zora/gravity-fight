@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://m6kr7nwfx2mu"]
+
+[sub_resource type="Gradient" id="Gradient_4hf6b"]
+offsets = PackedFloat32Array(0, 0.477941, 1)
+colors = PackedColorArray(0.724604, 0.256907, 1.92523e-07, 1, 0.486275, 0, 0, 1, 0.14, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ey23f"]
+gradient = SubResource("Gradient_4hf6b")
+
+[sub_resource type="Curve" id="Curve_1ljj7"]
+_data = [Vector2(0, 1), 0.0, -1.0, 0, 1, Vector2(1, 0), -1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_51dll"]
+curve = SubResource("Curve_1ljj7")
+
+[sub_resource type="Curve" id="Curve_f2lee"]
+_data = [Vector2(0, 0.516483), 0.0, 2.82507, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_gbrpn"]
+curve = SubResource("Curve_f2lee")
+
+[sub_resource type="Curve" id="Curve_6yxte"]
+max_value = 3.0
+_data = [Vector2(0, 1.48352), 0.0, 4.73077, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_yoo1y"]
+curve = SubResource("Curve_6yxte")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jlfrr"]
+lifetime_randomness = 1.0
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 3.0
+angle_min = -720.0
+angle_max = 720.0
+spread = 50.0
+initial_velocity_min = 30.0
+initial_velocity_max = 100.0
+angular_velocity_min = -1.60933e-05
+angular_velocity_max = -1.60933e-05
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.23517e-06
+linear_accel_max = -2.23517e-06
+radial_accel_min = -2.23517e-06
+radial_accel_max = -2.23517e-06
+scale_min = 3.0
+scale_max = 8.0
+scale_curve = SubResource("CurveTexture_gbrpn")
+scale_over_velocity_max = 124.05
+scale_over_velocity_curve = SubResource("CurveTexture_yoo1y")
+color_initial_ramp = SubResource("GradientTexture1D_ey23f")
+emission_curve = SubResource("CurveTexture_51dll")
+
+[node name="ExplosionParticle" type="GPUParticles2D"]
+z_index = 2
+emitting = false
+amount = 40
+amount_ratio = 0.25
+process_material = SubResource("ParticleProcessMaterial_jlfrr")
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+local_coords = true
+trail_lifetime = 1.01

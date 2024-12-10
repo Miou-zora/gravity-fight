@@ -19,30 +19,59 @@ shadow_offset = Vector2(0.85, 1)
 script = ExtResource("1_qtibq")
 
 [node name="GoToMainMenuTimer" type="Timer" parent="."]
-wait_time = 5.0
+wait_time = 20.0
 one_shot = true
 autostart = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="Control" type="Control" parent="CanvasLayer"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
 [node name="WonLabel" type="Label" parent="CanvasLayer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_bottom = -458.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_vertical = 0
 text = "YOU WON"
 label_settings = SubResource("LabelSettings_nuuc5")
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("1_6cfwt")
 
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 417.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 55
+theme_override_constants/margin_right = 55
+theme_override_constants/margin_bottom = 55
+
+[node name="MainStatsContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="GoToMainMenu" type="Button" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 504.0
+offset_top = 208.0
+offset_right = -504.0
+offset_bottom = -409.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Go to Main Menu"
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(571, 308)
+
 [connection signal="timeout" from="GoToMainMenuTimer" to="." method="_on_go_to_main_menu_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/GoToMainMenu" to="." method="_on_go_to_main_menu_pressed"]

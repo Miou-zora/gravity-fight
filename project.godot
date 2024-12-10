@@ -11,13 +11,22 @@ config_version=5
 [application]
 
 config/name="Gravity Fight"
+config/description="The best game you have ever seen."
 run/main_scene="res://Scenes/MainMenu.tscn"
+run/disable_stdout=true
+run/disable_stderr=true
+run/print_header=false
 config/features=PackedStringArray("4.3", "Forward Plus")
-config/icon="res://Assets/icon.svg"
+run/max_fps=140
+config/icon="res://Assets/game_icon.png"
 
 [autoload]
 
 GameManager="*res://Scripts/GameManager.gd"
+
+[display]
+
+window/stretch/mode="canvas_items"
 
 [editor]
 
