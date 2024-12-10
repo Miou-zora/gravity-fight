@@ -27,8 +27,19 @@ func _ready() -> void:
 		add_child(asteroid)
 
 		packedVector2Array.push_back(Vector2((radius * 0.95) * cos(i * 2 * PI / numAsteroids), (radius * 0.95) * sin(i * 2 * PI / numAsteroids)))
-
 	collisionPolygon2D.polygon = packedVector2Array
 
 func _process(delta: float) -> void:
 	self.rotation += delta * 0.1
+	kill_players_outside_ring()
+
+func kill_players_outside_ring() -> void:
+	for player in GameManager.players:
+		var player_instance = player.instance
+
+		if player_instance != null:
+			var player_position = player_instance.global_position
+			var distance = player_position.distance_to(self.global_position)
+
+			if distance > radius:
+				player_instance.on_suicide()

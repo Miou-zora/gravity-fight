@@ -7,6 +7,7 @@ extends CharacterBody2D
 @export var is_freeze: bool = false
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
+signal suicide(player_id: int)
 
 var PLAYERS_SPRITES = [
 	preload("res://Assets/Sprites/ships/blue.png"),
@@ -39,7 +40,7 @@ func first_shoot():
 func _physics_process(delta: float):
 	if not is_freeze:
 		move_player(delta)
-	
+
 func move_player(delta: float):
 	var acceleration = Vector2.ZERO
 
@@ -49,6 +50,9 @@ func move_player(delta: float):
 	rotation = velocity.angle() + PI / 2
 	velocity -= delta * velocity / 2
 	move_and_slide()
+
+func on_suicide():
+	suicide.emit(self.player_id)
 
 func death():
 	print("player %d died"%self.device_id)
@@ -74,7 +78,6 @@ func set_player_id(new_player_id: int) -> void:
 	sprite.scale = Vector2(1.5, 1.5)
 	add_child(sprite)
 	return
-
 
 func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false

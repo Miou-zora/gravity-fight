@@ -4518,7 +4518,7 @@ animations = [{
 
 [node name="Game" type="Node" node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("1_2j47t")
-spawn_points = [NodePath("Players/SpawnPoint"), NodePath("Players/SpawnPoint2"), NodePath("Players/SpawnPoint3"), NodePath("Players/SpawnPoint4")]
+spawn_points = [NodePath("Players/SpawnPoint"), NodePath("Players/SpawnPoint2"), NodePath("Players/SpawnPoint3"), NodePath("Players/SpawnPoint4"), NodePath("Players/SpawnPoint5"), NodePath("Players/SpawnPoint6")]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(576, 324)
@@ -4542,7 +4542,7 @@ position = Vector2(600, 300)
 [node name="SpaceBackground" type="Sprite2D" parent="Environment/Background"]
 modulate = Color(0.166377, 0.489454, 0.501223, 1)
 z_index = -2
-position = Vector2(624, 370)
+position = Vector2(626, 370)
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("6_mjefv")
 
@@ -4603,16 +4603,22 @@ editor_description = "power ups"
 [node name="Players" type="Node2D" parent="."]
 
 [node name="SpawnPoint" type="Marker2D" parent="Players"]
-position = Vector2(204, 185)
+position = Vector2(255, 112)
 
 [node name="SpawnPoint2" type="Marker2D" parent="Players"]
-position = Vector2(220, 507)
+position = Vector2(146, 393)
 
 [node name="SpawnPoint3" type="Marker2D" parent="Players"]
-position = Vector2(942, 445)
+position = Vector2(881, 487)
 
 [node name="SpawnPoint4" type="Marker2D" parent="Players"]
-position = Vector2(902, 173)
+position = Vector2(953, 159)
+
+[node name="SpawnPoint5" type="Marker2D" parent="Players"]
+position = Vector2(559, 590)
+
+[node name="SpawnPoint6" type="Marker2D" parent="Players"]
+position = Vector2(616, 29)
 
 [node name="GUI" parent="." instance=ExtResource("3_p2mm4")]
 
