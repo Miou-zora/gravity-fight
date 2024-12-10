@@ -3,6 +3,7 @@ extends RigidBody2D
 var ShooterName: String
 var shooter_id: int
 
+@onready var explosionPrefab = preload("res://Prefabs/ExplodeParticle.tscn")
 var trail: Trail
 
 signal kill_player(shooter_id: int, killed_id: int)
@@ -13,9 +14,17 @@ func _ready() -> void:
 	max_contacts_reported = 1
 	make_trail()
 
-func _explode():
-	var cam = get_viewport().get_camera_2d()
+func _explode(body: Node):
+  var cam = get_viewport().get_camera_2d()
 	cam.apply_shake()
+  
+	var explosion = explosionPrefab.instantiate() as GPUParticles2D
+	explosion.rotation = body.global_position.angle_to_point(self.global_position)
+	get_parent().add_child(explosion)
+	explosion.position = self.position
+	explosion.restart()
+	
+
 	queue_free()
 
 func _on_body_entered(body: Node) -> void:
@@ -24,7 +33,7 @@ func _on_body_entered(body: Node) -> void:
 	if body.name != ShooterName:
 		if "Player" in groups :
 			kill_player.emit(shooter_id, body.player_id)
-		_explode()
+		_explode(body)
 
 func _on_destroy_timer_timeout() -> void:
 	queue_free()
