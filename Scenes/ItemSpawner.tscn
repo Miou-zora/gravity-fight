@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bta6rij1n58ws"]
+
+[ext_resource type="Script" path="res://Scripts/item_spawner.gd" id="1_1qv1v"]
+
+[node name="ItemSpawner" type="Node2D"]
+position = Vector2(594, 305)
+script = ExtResource("1_1qv1v")

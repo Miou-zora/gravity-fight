@@ -1,19 +1,15 @@
-[gd_scene load_steps=659 format=3 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=655 format=3 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
 [ext_resource type="Script" path="res://Scripts/CameraControl.gd" id="2_uq1sx"]
+[ext_resource type="PackedScene" uid="uid://bta6rij1n58ws" path="res://Scenes/ItemSpawner.tscn" id="3_ctl2q"]
 [ext_resource type="PackedScene" uid="uid://bvrv4a771xj54" path="res://Prefabs/GameGui.tscn" id="3_p2mm4"]
-[ext_resource type="PackedScene" path="res://Prefabs/AsteroidsRing.tscn" id="4_5jgqb"]
+[ext_resource type="PackedScene" uid="uid://cuwv7das5dted" path="res://Prefabs/AsteroidsRing.tscn" id="4_5jgqb"]
 [ext_resource type="Texture2D" uid="uid://duhu7k8uornn1" path="res://Assets/Sprites/sun_spritesheet.png" id="5_cwyoa"]
 [ext_resource type="Texture2D" uid="uid://cexayneagtwmr" path="res://Assets/Sprites/Space Background.png" id="6_mjefv"]
-[ext_resource type="PackedScene" uid="uid://cyxh4fqtwnpra" path="res://Prefabs/Dash.tscn" id="7_q1xjw"]
 [ext_resource type="Texture2D" uid="uid://dflonjfl2i50v" path="res://Assets/Sprites/earth_spritesheet.png" id="7_u612k"]
-[ext_resource type="PackedScene" uid="uid://dainhknyj804x" path="res://Prefabs/Speedboost.tscn" id="8_xswee"]
-[ext_resource type="PackedScene" uid="uid://1tivqwsjxgt8" path="res://Prefabs/Shield.tscn" id="9_1atv5"]
 [ext_resource type="Texture2D" uid="uid://dpdsi4y3bvon4" path="res://Assets/Sprites/moon_spritesheet.png" id="9_iji05"]
-[ext_resource type="PackedScene" uid="uid://djsyd266h2urr" path="res://Prefabs/Heal.tscn" id="10_w842n"]
-[ext_resource type="PackedScene" uid="uid://8bbugctckks5" path="res://Prefabs/CritRate.tscn" id="11_rmjov"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4byo2"]
 
@@ -4532,6 +4528,8 @@ script = ExtResource("2_uq1sx")
 [node name="MaxStageTimer" type="Timer" parent="."]
 one_shot = true
 
+[node name="ItemSpawner" parent="." instance=ExtResource("3_ctl2q")]
+
 [node name="StartTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
@@ -4601,41 +4599,6 @@ shape = SubResource("CircleShape2D_4byo2")
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_umuce")
 autoplay = "default"
-
-[node name="Objects" type="Node" parent="Environment"]
-editor_description = "power ups"
-
-[node name="Dash" parent="Environment/Objects" instance=ExtResource("7_q1xjw")]
-position = Vector2(313, 192)
-scale = Vector2(0.15, 0.15)
-
-[node name="Dash2" parent="Environment/Objects" instance=ExtResource("7_q1xjw")]
-position = Vector2(218, 451)
-scale = Vector2(0.15, 0.15)
-
-[node name="Speedboost" parent="Environment/Objects" instance=ExtResource("8_xswee")]
-position = Vector2(107, 446)
-scale = Vector2(0.4, 0.4)
-
-[node name="Speedboost2" parent="Environment/Objects" instance=ExtResource("8_xswee")]
-position = Vector2(310, 140)
-scale = Vector2(0.4, 0.4)
-
-[node name="Shield" parent="Environment/Objects" instance=ExtResource("9_1atv5")]
-position = Vector2(372, 228)
-scale = Vector2(0.277857, 0.284697)
-
-[node name="Shield2" parent="Environment/Objects" instance=ExtResource("9_1atv5")]
-position = Vector2(397, 257)
-scale = Vector2(0.277857, 0.284697)
-
-[node name="Heal" parent="Environment/Objects" instance=ExtResource("10_w842n")]
-position = Vector2(272, 298)
-scale = Vector2(0.386447, 0.404881)
-
-[node name="CritRate" parent="Environment/Objects" instance=ExtResource("11_rmjov")]
-position = Vector2(216, 297)
-scale = Vector2(0.4, 0.4)
 
 [node name="Players" type="Node2D" parent="." groups=["Player"]]
 

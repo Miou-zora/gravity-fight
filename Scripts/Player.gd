@@ -11,8 +11,6 @@ extends CharacterBody2D
 @export var crit_rate: int = 60
 @export var crit_damage: int = 2
 
-var stored_item: String = ""
-
 var health: int = max_health
 var dash_distance: int = 200
 var base_speed: int = 10
@@ -44,11 +42,8 @@ func _ready() -> void:
 	add_child(shield_sprite)
 
 func _process(_delta: float) -> void:
-	if is_freeze == false:
-		if Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
-			first_shoot()
-		if Input.is_action_just_pressed("use_item_%d" % device_id):
-			use_stored_item()
+	if is_freeze == false && Input.is_action_just_pressed("first_shoot_%d"%self.device_id):
+		first_shoot()
 
 func first_shoot():
 	if bullet_prefab == null:
@@ -150,31 +145,21 @@ func _on_recoil_timer_timeout() -> void:
 	is_recoilling = false
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if stored_item == "" and area.is_in_group("item"):
-		stored_item = area.get_parent().name # Stocke le nom de l'objet
-		print("Objet ramassé :", stored_item)
-		area.get_parent().queue_free()
-
-func use_stored_item() -> void:
-	if stored_item == "":
-		print("Aucun objet à utiliser.")
-		return
-	
-	if stored_item.find("Dash") != -1:
+	if area.is_in_group("dash"):
 		apply_dash()
-	elif stored_item.find("SpeedBoost") != -1:
+		area.get_parent().queue_free()
+	elif area.is_in_group("speedboost"):
 		apply_speedboost()
-	elif stored_item.find("Shield") != -1:
+		area.get_parent().queue_free()
+	elif area.is_in_group("shield"):
 		apply_shield()
-	elif stored_item.find("Heal") != -1:
+		area.get_parent().queue_free()
+	elif area.is_in_group("heal"):
 		heal()
-	elif stored_item.find("CritRate") != -1:
+		area.get_parent().queue_free()
+	elif area.is_in_group("crit_rate"):
 		crit_rateboost()
-	elif stored_item.find("CritDamage") != -1:
+		area.get_parent().queue_free()
+	elif area.is_in_group("crit_damage"):
 		crit_damageboost()
-	else:
-		print("Objet inconnu :", stored_item)
-		return
-	
-	print("Objet utilisé :", stored_item)
-	stored_item = ""
+		area.get_parent().queue_free()
