@@ -11,6 +11,8 @@ func _ready() -> void:
 	max_contacts_reported = 1
 
 func _explode():
+	var cam = get_viewport().get_camera_2d()
+	cam.apply_shake()
 	queue_free()
 
 func _on_body_entered(body: Node) -> void:
