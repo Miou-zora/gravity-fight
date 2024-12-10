@@ -6,7 +6,7 @@ extends Node2D
 	preload("res://Prefabs/Heal.tscn"),
 	preload("res://Prefabs/CritRate.tscn"),
 	preload("res://Prefabs/CritDamage.tscn"),
-	preload("res://Prefabs/Speedboost.tscn"),
+	preload("res://Prefabs/SpeedBoost.tscn"),
 ]
 
 @export var spawn_area_size: Vector2 = Vector2(700, 800)
