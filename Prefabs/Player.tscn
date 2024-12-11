@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://grwtm8sc3why"]
+[gd_scene load_steps=10 format=3 uid="uid://grwtm8sc3why"]
 
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="1_wdgdm"]
 [ext_resource type="Texture2D" uid="uid://dvftic7pf25yu" path="res://Assets/Sprites/ships/blue.png" id="2_20fqt"]
@@ -28,6 +28,11 @@ one_shot = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_46ksv")
 
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_46ksv")
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 z_index = 1
 scale = Vector2(1.5, 1.5)
@@ -40,3 +45,4 @@ scale = Vector2(20, 13.91)
 texture = SubResource("GradientTexture2D_x2cxu")
 
 [connection signal="timeout" from="RecoilTimer" to="." method="_on_recoil_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -15,7 +15,7 @@ func _ready() -> void:
 	make_trail()
 
 func _explode(body: Node):
-  var cam = get_viewport().get_camera_2d()
+	var cam = get_viewport().get_camera_2d()
 	cam.apply_shake()
   
 	var explosion = explosionPrefab.instantiate() as GPUParticles2D
@@ -32,8 +32,14 @@ func _on_body_entered(body: Node) -> void:
 
 	if body.name != ShooterName:
 		if "Player" in groups :
-			kill_player.emit(shooter_id, body.player_id)
+			if body.is_shielded:
+				print("Player protégé par un bouclier, aucune action.")
+			else:
+				body.take_damage(10)
+				if body.health <= 0:
+					kill_player.emit(shooter_id, body.player_id)
 		_explode(body)
+				
 
 func _on_destroy_timer_timeout() -> void:
 	queue_free()
