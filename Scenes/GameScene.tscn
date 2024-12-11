@@ -4607,7 +4607,7 @@ scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_umuce")
 autoplay = "default"
 
-[node name="Players" type="Node2D" parent="." groups=["Player"]]
+[node name="Players" type="Node2D" parent="."]
 
 [node name="SpawnPoint" type="Marker2D" parent="Players"]
 position = Vector2(255, 112)

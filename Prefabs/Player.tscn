@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://grwtm8sc3why"]
+[gd_scene load_steps=8 format=3 uid="uid://grwtm8sc3why"]
 
 [ext_resource type="Script" path="res://Scripts/Player.gd" id="1_wdgdm"]
 [ext_resource type="Texture2D" uid="uid://dvftic7pf25yu" path="res://Assets/Sprites/ships/blue.png" id="2_20fqt"]
@@ -8,8 +8,8 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s4dk5"]
 shader = ExtResource("2_qg6x0")
-shader_parameter/RemapValueA = Vector3(0, 0.2, 0)
-shader_parameter/RemapValueB = Vector3(1.67, 0.8, 0.2)
+shader_parameter/RemapValueA = Vector3(0, 0.4, 0)
+shader_parameter/RemapValueB = Vector3(0.4, 2, 0.7)
 
 [sub_resource type="Gradient" id="Gradient_jbowi"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)

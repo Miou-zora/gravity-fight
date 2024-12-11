@@ -27,7 +27,12 @@ var PLAYERS_SPRITES = [
 	preload("res://Assets/Sprites/ships/gray.png"),
 	preload("res://Assets/Sprites/ships/purple.png")
 ]
-const PLAYERS_COLORS = [[Vector3(0.0, 0.5, 0.8), Vector3(0.2, 0.8, 2.5)], [Vector3(0.0, 0.2, 0.0), Vector3(1.60, 0.8, 0.2)]]
+const PLAYERS_COLORS = [
+	[Vector3(0.0, 0.5, 0.8), Vector3(0.2, 0.8, 2.5)],
+	[Vector3(0.0, 0.2, 0.0), Vector3(1.60, 0.8, 0.2)],
+	[Vector3(0.2, 0.0, 0.8), Vector3(0.8, 0.2, 1.3)],
+	[Vector3(0.0, 0.4, 0.0), Vector3(0.4, 2, 0.7)]
+	]
 const RECOIL_TIME = 0.2
 var is_recoilling = false
 var is_shielded = false
