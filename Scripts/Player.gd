@@ -12,7 +12,7 @@ extends CharacterBody2D
 @export var crit_damage: int = 2
 
 var health: int = max_health
-var dash_distance: int = 200
+var dash_distance: int = 150
 var base_speed: int = 10
 var base_crit_rate: int = 10
 var base_crit_damage: int = 2
@@ -62,14 +62,14 @@ func _physics_process(delta: float):
 
 func move_player(delta: float):
 	var acceleration = Vector2.ZERO
-	
+
 	acceleration = Input.get_vector("move_left_%d"%self.device_id, "move_right_%d"%self.device_id, "move_up_%d"%self.device_id, "move_down_%d"%self.device_id)
 	acceleration = acceleration.normalized() * speed
 	velocity += acceleration
 	rotation = velocity.angle() + PI / 2
 	velocity -= delta * velocity / 2
 	move_and_slide()
-	
+
 func take_damage(amount: int) -> void:
 	if is_shielded:
 		return
@@ -85,7 +85,6 @@ func on_suicide():
 	suicide.emit(self.player_id)
 
 func death():
-	emit_signal("player_died", player_id)
 	self.queue_free()
 
 func set_device_id(new_device_id: int) -> void:
@@ -128,7 +127,6 @@ func crit_damageboost():
 	crit_damage = base_crit_damage
 	
 func apply_dash():
-	var dash_distance = 150 
 	if velocity.length() > 0:
 		position += velocity.normalized() * dash_distance
 		

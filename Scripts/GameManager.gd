@@ -25,14 +25,14 @@ func launch_game(settings : GameSettings):
 	self.game_settings = settings
 	var stage_scene_index := randi_range(0, len(stage_scenes) - 1)
 
-	get_tree().change_scene_to_file(stage_scenes[stage_scene_index]) # The settings are loaded by the StageManager when the scene is loaded
+	get_tree().change_scene_to_file.bind(stage_scenes[stage_scene_index]).call_deferred() # The settings are loaded by the StageManager when the scene is loaded
 	return
 
 func load_main_menu():
-	get_tree().change_scene_to_file(main_menu_scene)
+	get_tree().change_scene_to_file.bind(main_menu_scene).call_deferred()
 
 func load_end_game():
-	get_tree().change_scene_to_file(game_end_scene)
+	get_tree().change_scene_to_file.bind(game_end_scene).call_deferred()
 	return
 
 func add_player(player: Player):

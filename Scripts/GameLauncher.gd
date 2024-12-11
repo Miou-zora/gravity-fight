@@ -112,7 +112,7 @@ func _on_back_button_pressed() -> void:
 
 func _on_game_end_condition_button_pressed(button: Button) -> void:
 	var game_end_condition = button.name
-	update_game_end_condition(button.name)
+	update_game_end_condition(game_end_condition)
 
 func update_game_end_condition(game_end_condition: String) -> void:
 	$ColorRect/GameSettings/MarginContainer/VBoxContainer/StagesLimit.hide()
