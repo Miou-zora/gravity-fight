@@ -27,8 +27,7 @@ func _spawn_random_item() -> void:
 	)
 	item_instance.position = spawn_position
 	add_child(item_instance)
-	
+
 	var next_spawn_time = randf_range(min_spawn_time, max_spawn_time)
-	await get_tree().create_timer(next_spawn_time).timeout
-	
-	_spawn_random_item()
+	var timer = get_tree().create_timer(next_spawn_time)
+	timer.connect("timeout", _spawn_random_item)
