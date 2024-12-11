@@ -3,12 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://bsedwldtqfnuv" path="res://Assets/Sprites/items/dashing.png" id="1_8soen"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_img0b"]
-radius = 93.0054
+radius = 44.0
 
 [node name="Dash" type="Node2D" groups=["dash", "item"]]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.277548, 0.268518)
+position = Vector2(0, 1.19209e-07)
+scale = Vector2(0.101498, 0.101466)
 texture = ExtResource("1_8soen")
 
 [node name="Pickable_area_dash" type="Area2D" parent="." groups=["dash", "item"]]

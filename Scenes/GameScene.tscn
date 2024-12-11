@@ -1,4 +1,4 @@
-[gd_scene load_steps=655 format=4 uid="uid://rfarh0rm4ofn"]
+[gd_scene load_steps=656 format=4 uid="uid://rfarh0rm4ofn"]
 
 [ext_resource type="Script" path="res://Scripts/StageManager.gd" id="1_2j47t"]
 [ext_resource type="Script" path="res://Scripts/GravityObjects.gd" id="1_wwocr"]
