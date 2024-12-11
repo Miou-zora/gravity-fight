@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://hefk0ng2yf7h"]
+
+[ext_resource type="Texture2D" uid="uid://1rmo5u12e1g3" path="res://Assets/Sprites/items/crit_damage.png" id="1_5da3l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_img0b"]
+radius = 39.0128
+
+[node name="CritRate" type="Node2D" groups=["crit_damage", "item"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-0.999998, -4.76837e-07)
+scale = Vector2(2.008, 1.78)
+texture = ExtResource("1_5da3l")
+
+[node name="Pickable_area_critrate" type="Area2D" parent="." groups=["crit_damage", "item"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pickable_area_critrate" groups=["crit_damage"]]
+shape = SubResource("CircleShape2D_img0b")
+
+[node name="Marker2D" type="Marker2D" parent="."]
