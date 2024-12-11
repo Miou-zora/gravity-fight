@@ -18,6 +18,7 @@ var base_crit_rate: int = 10
 var base_crit_damage: int = 2
 
 signal shoot(bullet: PackedScene, direction: Vector2, location: Vector2, shooter_id: int)
+signal suicide(player_id: int)
 signal kill_player(shooter_id: int, killed_id: int)
 
 var PLAYERS_SPRITES = [
@@ -58,7 +59,7 @@ func first_shoot():
 func _physics_process(delta: float):
 	if not is_freeze:
 		move_player(delta)
-	
+
 func move_player(delta: float):
 	var acceleration = Vector2.ZERO
 	
@@ -79,6 +80,9 @@ func take_damage(amount: int) -> void:
 	if health <= 0:
 		kill_player.emit(device_id, player_id)
 		death()
+
+func on_suicide():
+	suicide.emit(self.player_id)
 
 func death():
 	emit_signal("player_died", player_id)

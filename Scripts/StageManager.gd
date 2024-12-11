@@ -54,6 +54,7 @@ func spawn_player(player_id: int):
 	players[player_id].instance.set_device_id(players[player_id].device_id)
 	players[player_id].instance.set_player_id(players[player_id].player_id)
 	player.connect("shoot", _on_player_shoot)
+	player.connect("suicide", _on_player_suicide)
 	return
 
 func end_stage_by_kills():
@@ -114,6 +115,34 @@ func _on_player_kill(killer_id: int, killed_id: int):
 				StageSettings.StageEndCondition.KILL_LIMIT:
 					if enemies_killed_nbr >= stage_settings.kill_limit:
 						end_stage(killer_id)
+			if players_standing_nbr <= 1:
+				for player in self.players:
+					if player.stage_death_nbr < stage_settings.lives_per_player:
+						end_stage(player.player_id)
+		StageSettings.GameMode.TEAMS:
+			# TODO
+			return
+	return
+
+func _on_player_suicide(player_id: int):
+	assert(player_id <len(players), "player_id [%d] is out of scope"%player_id)
+	self.players[player_id].stage_death_nbr += 1
+
+	players[player_id].instance.death()
+	self.players[player_id].instance = null
+
+	match self.stage_settings.game_mode:
+		StageSettings.GameMode.FREE_FOR_ALL:
+			match self.stage_settings.life_mode:
+				StageSettings.LifeMode.ONE_LIFE:
+					players_standing_nbr -= 1
+				StageSettings.LifeMode.MULTIPLE_LIVES:
+					if self.players[player_id].stage_death_nbr < self.stage_settings.lives_per_player:
+						spawn_player(player_id)
+					else:
+						players_standing_nbr -= 1
+				StageSettings.LifeMode.INFINITE_LIVES:
+					spawn_player(player_id)
 			if players_standing_nbr <= 1:
 				for player in self.players:
 					if player.stage_death_nbr < stage_settings.lives_per_player:
